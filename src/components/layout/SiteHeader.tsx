@@ -7,22 +7,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { Icon } from '@/components/brand/Icon';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { navItems } from '@/content/navigation';
 import { site } from '@/content/site';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { defaultLocale } from '@/lib/i18n/config';
 import { cn } from '@/lib/utils';
 
 const t = getDictionary(defaultLocale);
-
-export const navItems = [
-  { href: '/realizace', label: 'Realizace' },
-  { href: '/sluzby', label: 'Služby' },
-  { href: '/remeslo', label: 'Řemeslo' },
-  { href: '/atelier', label: 'Ateliér' },
-  { href: '/lide', label: 'Lidé' },
-  { href: '/zurnal', label: 'Žurnál' },
-  { href: '/kariera', label: 'Kariéra' },
-] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
