@@ -11,12 +11,22 @@ import { formatDate } from '@/lib/typography';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
-export const metadata = pageMeta({
-  title: 'Žurnál',
-  description:
-    'Odborné texty restaurátorského ateliéru OPUKA. Proč vápno a ne cement, co je restaurátorský průzkum, jak číst restaurátorskou zprávu a co skutečně pomáhá na zasolené omítky.',
-  path: '/zurnal',
-});
+const DESCRIPTION =
+  'Odborné texty restaurátorského ateliéru OPUKA. Proč vápno a ne cement, co je restaurátorský průzkum, jak číst restaurátorskou zprávu a co skutečně pomáhá na zasolené omítky.';
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const rubrika = Array.isArray(params.rubrika) ? params.rubrika[0] : params.rubrika;
+  const category = categories.find((c) => c === rubrika);
+  const page = parsePage(params.strana);
+
+  return pageMeta({
+    title: category ? `Žurnál — ${category}` : page > 1 ? `Žurnál — strana ${page}` : 'Žurnál',
+    description: DESCRIPTION,
+    path: page > 1 && !category ? `/zurnal?strana=${page}` : '/zurnal',
+    noIndex: Boolean(category),
+  });
+}
 
 const categories = ['Technologie', 'Proces', 'Mýty', 'Z dílny'] as const;
 

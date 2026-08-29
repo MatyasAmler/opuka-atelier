@@ -21,11 +21,15 @@
   /* — Text ——————————————————————————————————————————————— */
   --c-ink: #17130f;
   --c-ink-muted: #554c43; /* 7,1:1 na ground */
-  --c-ink-faint: #6f6558; /* 4,9:1 na ground — jen pro nenosná metadata */
+  --c-ink-faint: #635a4d; /* 5,7:1 na ground, 5,1:1 na sunken (patička) */
 
   /* — Linky ————————————————————————————————————————————— */
-  --c-rule: #cfc6b4;
+  --c-rule: #cfc6b4; /* dekorativní vlásová linka, ne hranice komponenty */
   --c-rule-strong: #a99e88;
+  /* Hranice ovládacích prvků. WCAG 2.2 SC 1.4.11 žádá 3:1 vůči okolní ploše;
+     dekorativní `--c-rule` na to nestačí a nesmí se na ovládání používat. */
+  --c-field: #867b62; /* 3,5:1 na ground, 3,8:1 na surface, 3,2:1 na sunken */
+  --c-field-hover: #5f5748;
 
   /* — Akcent: minium (suřík), historický pigment pro značení zásahů —— */
   --c-accent: #a8331a; /* 6,1:1 na ground */
@@ -38,16 +42,11 @@
   --c-support-soft: #dbe6e1;
 
   /* — Stavy ————————————————————————————————————————————— */
-  --c-warn: #8a5c12;
-  --c-warn-soft: #f3e6cd;
   --c-danger: #97241b;
   --c-danger-soft: #f5dcd8;
 
   --c-focus: #a8331a;
   --c-selection: #f0dbd2;
-
-  /* — Stín (jediné povolené použití: plovoucí panel filtru) ————— */
-  --shadow-panel: 0 12px 32px -12px rgb(23 19 15 / 0.28);
 
   /* — Rastr materiálu (dekorativní šum) ——————————————————— */
   --grain-opacity: 0.035;
@@ -64,15 +63,12 @@
   --s-9: 4.5rem;
   --s-10: 6rem;
   --s-11: 8rem;
-  --s-12: 11rem;
-  --s-13: 15rem;
 
   /* — Typografická škála, fluidní mezi 360 a 1400 px ————————— */
   --t-display: clamp(3rem, 1.615rem + 6.154vw, 7rem);
   --t-h1: clamp(2.4rem, 1.846rem + 2.462vw, 4rem);
   --t-h2: clamp(1.75rem, 1.404rem + 1.538vw, 2.75rem);
   --t-h3: clamp(1.3rem, 1.162rem + 0.615vw, 1.7rem);
-  --t-h4: clamp(1.0625rem, 1.015rem + 0.212vw, 1.2rem);
   --t-lead: clamp(1.125rem, 1.03rem + 0.423vw, 1.4rem);
   --t-body: clamp(1rem, 0.978rem + 0.096vw, 1.0625rem);
   --t-small: 0.875rem;
@@ -106,6 +102,8 @@
 
   --c-rule: #342d26;
   --c-rule-strong: #4f453b;
+  --c-field: #75695b; /* 3,5:1 na ground, 3,3:1 na surface */
+  --c-field-hover: #9a8d7c;
 
   --c-accent: #ef8163; /* 8,1:1 na ground */
   --c-accent-hover: #f79b81;
@@ -115,15 +113,12 @@
   --c-support: #7cbcaa;
   --c-support-soft: #1c302b;
 
-  --c-warn: #d9a441;
-  --c-warn-soft: #33260f;
   --c-danger: #e8796a;
   --c-danger-soft: #381915;
 
   --c-focus: #ef8163;
   --c-selection: #3a1e14;
 
-  --shadow-panel: 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --grain-opacity: 0.05;
 }
 
@@ -138,14 +133,14 @@
   --color-faint: var(--c-ink-faint);
   --color-rule: var(--c-rule);
   --color-rule-strong: var(--c-rule-strong);
+  --color-field: var(--c-field);
+  --color-field-hover: var(--c-field-hover);
   --color-accent: var(--c-accent);
   --color-accent-hover: var(--c-accent-hover);
   --color-accent-ink: var(--c-accent-ink);
   --color-accent-soft: var(--c-accent-soft);
   --color-support: var(--c-support);
   --color-support-soft: var(--c-support-soft);
-  --color-warn: var(--c-warn);
-  --color-warn-soft: var(--c-warn-soft);
   --color-danger: var(--c-danger);
   --color-danger-soft: var(--c-danger-soft);
 
@@ -157,7 +152,6 @@
   --text-h1: var(--t-h1);
   --text-h2: var(--t-h2);
   --text-h3: var(--t-h3);
-  --text-h4: var(--t-h4);
   --text-lead: var(--t-lead);
   --text-body: var(--t-body);
   --text-small: var(--t-small);
@@ -175,11 +169,6 @@
   --spacing-s9: var(--s-9);
   --spacing-s10: var(--s-10);
   --spacing-s11: var(--s-11);
-  --spacing-s12: var(--s-12);
-  --spacing-s13: var(--s-13);
-
-  --ease-out-opuka: var(--e-out);
-  --ease-in-out-opuka: var(--e-in-out);
 }
 
 /* ==========================================================================
@@ -196,7 +185,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    /* Odsazení kotev musí odpovídat skutečné výšce lepivé hlavičky:
+       na mobilu chybí horní popisový pás. */
+    scroll-padding-top: 5.5rem;
     /* Rezervace místa pro scrollbar — brání posunu layoutu při otevření
        modálu i mezi krátkou a dlouhou stránkou. */
     scrollbar-gutter: stable;
@@ -284,6 +275,12 @@
   }
   .scroll-thin::-webkit-scrollbar-track {
     background: var(--c-surface-sunken);
+  }
+
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 8.5rem;
+    }
   }
 
   /* České dělení slov v dlouhých textech. */
@@ -661,7 +658,6 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
 }
 
 /* ==========================================================================

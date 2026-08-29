@@ -148,7 +148,15 @@ export default function CareersPage() {
                   </p>
 
                   <div className="mt-s6">
-                    <ButtonLink href={`/kontakt?pozice=${job.slug}`} withArrow>
+                    {/* Poptávkový formulář se ptá na typ objektu a stupeň
+                        památkové ochrany — pro uchazeče nedává smysl.
+                        Nábor proto vede rovnou na dílnu, s předvyplněnou věcí. */}
+                    <ButtonLink
+                      href={`mailto:${site.contact.careersEmail}?subject=${encodeURIComponent(
+                        `Reakce na pozici: ${job.title}`,
+                      )}`}
+                      withArrow
+                    >
                       Ozvat se na tuhle pozici
                     </ButtonLink>
                   </div>

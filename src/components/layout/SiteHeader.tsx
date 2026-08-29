@@ -33,8 +33,18 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
+
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
+
+    // Bez izolace pozadí by fokus z překryvu utekl na odkazy pod ním.
+    // `inert` vyřadí obsah z pořadí fokusu i ze stromu pro čtečky naráz.
+    const behind = [
+      document.getElementById('obsah'),
+      document.querySelector('footer'),
+      ...document.querySelectorAll('[data-header-chrome]'),
+    ].filter((el): el is HTMLElement => el instanceof HTMLElement);
+    behind.forEach((el) => el.setAttribute('inert', ''));
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
@@ -43,6 +53,7 @@ export function SiteHeader() {
 
     return () => {
       document.body.style.overflow = '';
+      behind.forEach((el) => el.removeAttribute('inert'));
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -60,7 +71,7 @@ export function SiteHeader() {
       )}
     >
       {/* Popisové pole — pás s lokalitami a kontaktem, jako hlavička výkresu. */}
-      <div className="border-rule/60 hidden border-b lg:block">
+      <div data-header-chrome className="border-rule/60 hidden border-b lg:block">
         <div className="container-opuka label-meta py-s2 flex items-center justify-between">
           <span>
             Kutná Hora <span className="text-rule-strong">·</span> Praha
@@ -74,7 +85,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="container-opuka gap-s5 py-s4 flex items-center justify-between">
+      <div
+        data-header-chrome
+        className="container-opuka gap-s5 py-s4 flex items-center justify-between"
+      >
         <Link
           href="/"
           aria-label={`${site.name} — ${t.nav.home}`}
@@ -113,7 +127,7 @@ export function SiteHeader() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobilni-menu"
-            className="border-rule hover:border-accent flex size-9 items-center justify-center border transition-colors lg:hidden"
+            className="border-field hover:border-accent flex size-9 items-center justify-center border transition-colors lg:hidden"
           >
             <span className="sr-only">{t.nav.open}</span>
             <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
@@ -126,6 +140,9 @@ export function SiteHeader() {
       {/* Mobilní menu jako celoobrazovkový list, ne rozbalovací lišta. */}
       <div
         id="mobilni-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.nav.menu}
         hidden={!open}
         className="bg-ground fixed inset-0 z-50 flex flex-col lg:hidden"
       >
@@ -137,7 +154,7 @@ export function SiteHeader() {
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              className="border-rule hover:border-accent flex size-9 items-center justify-center border"
+              className="border-field hover:border-accent flex size-9 items-center justify-center border"
             >
               <span className="sr-only">{t.nav.close}</span>
               <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">

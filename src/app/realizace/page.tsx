@@ -14,12 +14,28 @@ import { defaultLocale } from '@/lib/i18n/config';
 
 const t = getDictionary(defaultLocale);
 
-export const metadata = pageMeta({
-  title: 'Realizace',
-  description:
-    'Dvanáct dokončených akcí ateliéru OPUKA — kostely, zámky, sousoší i hradní zdivo. Filtrovatelné podle typu památky, technologie a roku. U každé akce investor, rozsah, technologie a odpovědný restaurátor.',
-  path: '/realizace',
-});
+const DESCRIPTION =
+  'Dvanáct dokončených akcí ateliéru OPUKA — kostely, zámky, sousoší i hradní zdivo. Filtrovatelné podle typu památky, technologie a roku. U každé akce investor, rozsah, technologie a odpovědný restaurátor.';
+
+/**
+ * Metadata se řídí stavem výpisu:
+ * stránka 2 a dál má vlastní titulek i kanonickou URL, aby se v indexu
+ * nepřekrývala s první; filtrované pohledy jsou fasety — neindexují se,
+ * ale odkazy z nich se sledují dál na detaily.
+ */
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const filter = parseFilter(params);
+  const active = isFilterActive(filter);
+  const page = parsePage(params.strana);
+
+  return pageMeta({
+    title: page > 1 ? `Realizace — strana ${page}` : 'Realizace',
+    description: DESCRIPTION,
+    path: page > 1 ? `/realizace?strana=${page}` : '/realizace',
+    noIndex: active,
+  });
+}
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 

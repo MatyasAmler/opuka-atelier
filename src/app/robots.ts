@@ -8,9 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Filtrované a stránkované varianty seznamu vedou na týž obsah —
-        // kanonická URL je vždy základní cesta.
-        disallow: ['/realizace?', '/zurnal?'],
+        // Filtrované ani stránkované varianty nezakazujeme. Zakázaná URL se
+        // nestáhne, takže by robot nikdy neviděl kanonický odkaz na ní —
+        // a duplicitu by vyřešil hůř, než ji řeší kanonická URL sama.
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),

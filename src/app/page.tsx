@@ -127,7 +127,6 @@ export default function HomePage() {
             <li key={stat.label} className="pt-s5">
               <p className="heading-1 text-accent tabular-nums">
                 <CountUp value={stat.value} />
-                {stat.suffix}
               </p>
               <p className="text-small text-ink mt-s2 max-w-[18ch]">{stat.label}</p>
               <p className="label-meta mt-s1">{stat.note}</p>

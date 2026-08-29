@@ -114,7 +114,7 @@ function Select({
           name={name}
           defaultValue={value}
           onChange={onChange}
-          className="border-rule hover:border-rule-strong focus-visible:border-accent text-small py-s2 pl-s3 pr-s7 w-full appearance-none border bg-transparent transition-colors duration-[--d-fast]"
+          className="border-field hover:border-field-hover focus-visible:border-accent text-small py-s2 pl-s3 pr-s7 w-full appearance-none border bg-transparent transition-colors duration-[--d-fast]"
         >
           <option value="">{t.filters.all}</option>
           {options.map((option) => (

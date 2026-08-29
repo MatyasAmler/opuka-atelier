@@ -26,8 +26,8 @@ const buttonBase =
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-accent-ink hover:bg-accent-hover',
-  outline: 'border border-rule-strong text-ink hover:border-accent hover:text-accent',
-  quiet: 'text-ink hover:text-accent underline underline-offset-4 decoration-rule-strong',
+  outline: 'border border-field text-ink hover:border-accent hover:text-accent',
+  quiet: 'text-ink hover:text-accent underline underline-offset-4 decoration-field',
 };
 
 const buttonSizes: Record<ButtonSize, string> = {

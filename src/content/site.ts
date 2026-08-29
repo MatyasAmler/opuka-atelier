@@ -52,15 +52,14 @@ export const site = {
   ],
 
   stats: [
-    { value: 214, suffix: '', label: 'dokončených akcí', note: 'od roku 2006' },
-    { value: 61, suffix: '', label: 'národních kulturních památek', note: 'z toho 3 v UNESCO' },
+    { value: 214, label: 'dokončených akcí', note: 'od roku 2006' },
+    { value: 61, label: 'národních kulturních památek', note: 'z toho 3 v UNESCO' },
     {
       value: 9,
-      suffix: '',
       label: 'licencí Ministerstva kultury',
       note: 'kámen, štuk, polychromie',
     },
-    { value: 26, suffix: '', label: 'lidí v ateliéru', note: 'z toho 16 v dílnách' },
+    { value: 26, label: 'lidí v ateliéru', note: 'z toho 16 v dílnách' },
   ],
 
   social: {

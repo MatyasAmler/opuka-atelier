@@ -206,7 +206,7 @@ export function InquiryForm() {
                 {...props}
                 type="checkbox"
                 value="true"
-                className="border-rule-strong mt-1 size-4 shrink-0 border accent-[--c-accent]"
+                className="border-field mt-1 size-4 shrink-0 border accent-[--c-accent]"
               />
               <span className="text-muted">
                 Souhlasím se zpracováním uvedených údajů za účelem vyřízení poptávky. Údaje
@@ -317,7 +317,7 @@ function Field({
   const controlClass = bare
     ? ''
     : cn(
-        'border-rule hover:border-rule-strong focus-visible:border-accent w-full border bg-transparent px-s3 py-s2 text-small transition-colors duration-[--d-fast]',
+        'border-field hover:border-field-hover focus-visible:border-accent w-full border bg-transparent px-s3 py-s2 text-small transition-colors duration-[--d-fast]',
         error && 'border-danger',
       );
 
