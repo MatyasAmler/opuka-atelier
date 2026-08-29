@@ -78,7 +78,7 @@ export default function ContactPage() {
       </Section>
 
       {/* -------------------------------------------------------- FORMULÁŘ */}
-      <Section className="bg-surface grain" aria-labelledby="formular">
+      <Section className="bg-surface grain-block" aria-labelledby="formular">
         <h2 id="formular" className="sr-only">
           Poptávkový formulář
         </h2>
@@ -135,7 +135,7 @@ export default function ContactPage() {
       </Section>
 
       {/* --------------------------------------------------------- DÍLNY */}
-      <Section className="bg-surface grain" aria-labelledby="dilny-kontakt">
+      <Section className="bg-surface grain-block" aria-labelledby="dilny-kontakt">
         <SectionHeader
           id="dilny-kontakt"
           n="02"

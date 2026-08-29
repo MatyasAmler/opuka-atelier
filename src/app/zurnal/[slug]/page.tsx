@@ -133,7 +133,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               alt={article.imageAlt}
               placeholder="blur"
               priority
-              sizes="(min-width: 1320px) 1272px, 100vw"
+              sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
               className="aspect-[16/9] w-full object-cover"
             />
             <PlateCaption>

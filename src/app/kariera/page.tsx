@@ -77,7 +77,7 @@ export default function CareersPage() {
             alt="Kameník opracovává blok pískovce na volném prostranství"
             placeholder="blur"
             priority
-            sizes="(min-width: 1320px) 1272px, 100vw"
+            sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             className="aspect-[21/9] w-full object-cover"
           />
           <PlateCaption>
@@ -104,7 +104,7 @@ export default function CareersPage() {
           <div key={job.slug}>
             <Section
               id={job.slug}
-              className={`border-rule !py-s8 border-t ${index % 2 === 1 ? 'bg-surface grain' : ''}`}
+              className={`border-rule !py-s8 border-t ${index % 2 === 1 ? 'bg-surface grain-block' : ''}`}
               aria-labelledby={`pozice-${job.slug}`}
             >
               <div className="grid-sheet items-start">

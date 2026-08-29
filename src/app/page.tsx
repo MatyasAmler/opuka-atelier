@@ -99,7 +99,7 @@ export default function HomePage() {
               alt="Detail kamenného gotického portálu s prořezávanou kružbou v šikmém světle"
               placeholder="blur"
               priority
-              sizes="(min-width: 1320px) 1272px, 100vw"
+              sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
               className="aspect-[16/9] w-full object-cover lg:aspect-[21/9]"
             />
           </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
       </Section>
 
       {/* -------------------------------------------------------- MANIFEST */}
-      <Section aria-labelledby="manifest" className="bg-surface grain !py-s10">
+      <Section aria-labelledby="manifest" className="bg-surface grain-block !py-s10">
         <div className="grid-sheet items-start">
           <Legend n="I" label="Postoj" className="col-legend lg:pt-s3" />
           <div className="col-main">
@@ -198,7 +198,7 @@ export default function HomePage() {
 
         {lead && (
           <Reveal className="mt-s8">
-            <ProjectCard project={lead} size="wide" priority />
+            <ProjectCard project={lead} size="wide" />
           </Reveal>
         )}
 
@@ -212,7 +212,7 @@ export default function HomePage() {
       </Section>
 
       {/* -------------------------------------------------------- SEGMENTY */}
-      <Section aria-labelledby="segmenty" className="bg-surface grain">
+      <Section aria-labelledby="segmenty" className="bg-surface grain-block">
         <SectionHeader
           id="segmenty"
           n="III"
@@ -284,7 +284,7 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------- ŽURNÁL */}
-      <Section aria-labelledby="zurnal" className="bg-surface grain">
+      <Section aria-labelledby="zurnal" className="bg-surface grain-block">
         <SectionHeader
           id="zurnal"
           n="V"

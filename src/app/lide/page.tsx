@@ -54,7 +54,7 @@ export default function PeoplePage() {
         return (
           <Section
             key={group}
-            className={`!py-s8 ${groupIndex % 2 === 1 ? 'bg-surface grain' : ''}`}
+            className={`!py-s8 ${groupIndex % 2 === 1 ? 'bg-surface grain-block' : ''}`}
             aria-labelledby={`skupina-${group}`}
           >
             <h2

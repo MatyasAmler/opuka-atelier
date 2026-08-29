@@ -147,7 +147,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 alt={project.imageAlt}
                 placeholder="blur"
                 priority
-                sizes="(min-width: 1320px) 1272px, 100vw"
+                sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
@@ -168,7 +168,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         </Section>
 
         {/* --------------------------------------------------------- FAKTA */}
-        <Section className="bg-surface grain !py-s8" aria-labelledby="fakta">
+        <Section className="bg-surface grain-block !py-s8" aria-labelledby="fakta">
           <div className="grid-sheet items-start">
             <Legend n="01" label="Fakta o akci" className="col-legend lg:pt-s2" />
             <div className="col-main-wide">
@@ -235,7 +235,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
         {/* ---------------------------------------------------------- CITACE */}
         {project.quote && (
-          <Section className="bg-surface grain !py-s9">
+          <Section className="bg-surface grain-block !py-s9">
             <Reveal className="grid-sheet items-start">
               <Legend n="06" label="Investor" className="col-legend lg:pt-s2" />
               <figure className="col-main-wide">

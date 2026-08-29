@@ -176,7 +176,7 @@ export default function ServicesPage() {
       })}
 
       {/* -------------------------------------------------- KDY NE MY */}
-      <Section className="bg-surface grain" aria-labelledby="hranice">
+      <Section className="bg-surface grain-block" aria-labelledby="hranice">
         <SectionHeader
           id="hranice"
           n="07"

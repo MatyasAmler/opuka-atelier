@@ -65,7 +65,7 @@ export default function AtelierPage() {
             alt="Sada kamenických dlát a palic rozložená na pracovním stole"
             placeholder="blur"
             priority
-            sizes="(min-width: 1320px) 1272px, 100vw"
+            sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             className="aspect-[21/9] w-full object-cover"
           />
           <PlateCaption>
@@ -99,7 +99,7 @@ export default function AtelierPage() {
       </Section>
 
       {/* -------------------------------------------------------- HISTORIE */}
-      <Section aria-labelledby="historie" className="bg-surface grain">
+      <Section aria-labelledby="historie" className="bg-surface grain-block">
         <SectionHeader
           id="historie"
           n="01"
@@ -176,7 +176,7 @@ export default function AtelierPage() {
       </Section>
 
       {/* --------------------------------------------------------- DÍLNY */}
-      <Section className="bg-surface grain" aria-labelledby="dilny">
+      <Section className="bg-surface grain-block" aria-labelledby="dilny">
         <div className="grid-sheet items-start">
           <Legend n="03" label="Zázemí" className="col-legend lg:pt-s2" />
           <div className="col-main">
@@ -246,7 +246,7 @@ export default function AtelierPage() {
       </Section>
 
       {/* --------------------------------------------------- CERTIFIKACE */}
-      <Section className="bg-surface grain" aria-labelledby="certifikace">
+      <Section className="bg-surface grain-block" aria-labelledby="certifikace">
         <div className="grid-sheet items-start">
           <Legend n="05" label="Doklady" className="col-legend lg:pt-s2" />
           <div className="col-main-wide">

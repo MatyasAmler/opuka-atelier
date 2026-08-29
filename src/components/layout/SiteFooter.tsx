@@ -42,7 +42,7 @@ export function SiteFooter() {
   return (
     <footer
       data-print="hide"
-      className="border-rule bg-sunken grain mt-s11 border-t"
+      className="border-rule bg-sunken grain-block mt-s11 border-t"
       aria-label={t.nav.footer}
     >
       <div className="container-opuka py-s9 lg:py-s10">
@@ -96,16 +96,19 @@ export function SiteFooter() {
             <span className="label-meta text-ink block">Kontakt</span>
             <a
               href={`tel:${site.contact.phoneHref}`}
-              className="link-rule mt-s2 hover:text-ink block"
+              className="link-rule mt-s2 hover:text-ink block py-[3px]"
             >
               {site.contact.phone}
             </a>
-            <a href={`mailto:${site.contact.email}`} className="link-rule hover:text-ink block">
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="link-rule hover:text-ink block py-[3px]"
+            >
               {site.contact.email}
             </a>
             <a
               href={`mailto:${site.contact.inquiryEmail}`}
-              className="link-rule hover:text-ink block"
+              className="link-rule hover:text-ink block py-[3px]"
             >
               {site.contact.inquiryEmail}
             </a>

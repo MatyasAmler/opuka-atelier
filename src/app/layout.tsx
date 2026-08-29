@@ -13,17 +13,25 @@ import { brandTitleTemplate, organizationJsonLd, websiteJsonLd } from '@/lib/seo
 import { siteUrl } from '@/lib/utils';
 
 /**
- * Displayové písmo. Fraunces má osy SOFT a WONK — ostré, mírně nepravidelné
- * patky, které působí vysekaně, ne vysázeně. Vizuálně nosný prvek značky.
+ * Displayové písmo. Osa WONK dává patkám ostrou, mírně nepravidelnou kresbu,
+ * osa opsz mění kontrast podle velikosti — u displaye je proto řezanější
+ * než u podnadpisů. Osu SOFT nepoužíváme (všude 0), a tak ji nestahujeme.
+ *
+ * `preload: false` je záměr: variabilní Fraunces váží v obou podmnožinách
+ * přes 200 kB a jeho přednačtení odsouvalo vykreslení textu v perexu —
+ * LCP prvku domovské stránky — o víc než dvě sekundy. Nadpisy se do doby
+ * načtení sázejí náhradní patkovou kresbou, kterou `next/font` metricky
+ * dorovnává, takže výměna neposouvá layout (CLS zůstává 0).
  */
 const fraunces = Fraunces({
   subsets: ['latin', 'latin-ext'],
-  axes: ['SOFT', 'WONK', 'opsz'],
+  axes: ['WONK', 'opsz'],
   display: 'swap',
   variable: '--font-fraunces',
-  preload: true,
+  preload: false,
 });
 
+/** Textové písmo. Nese většinu obsahu včetně LCP prvku — přednačítá se. */
 const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',

@@ -61,7 +61,7 @@ export default function CraftPage() {
             alt="Gotická věž obestavěná lešením v průběhu restaurátorského zásahu"
             placeholder="blur"
             priority
-            sizes="(min-width: 1320px) 1272px, 100vw"
+            sizes="(min-width: 1416px) 1272px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             className="aspect-[21/9] w-full object-cover"
           />
           <PlateCaption code="AK-201">
@@ -130,7 +130,7 @@ export default function CraftPage() {
       </Stagger>
 
       {/* -------------------------------------------------------- MATERIÁL */}
-      <Section className="bg-surface grain" aria-labelledby="material">
+      <Section className="bg-surface grain-block" aria-labelledby="material">
         <div className="grid-sheet items-center">
           <div className="col-span-full lg:col-start-1 lg:col-end-6">
             <Image
