@@ -125,6 +125,10 @@ Build i nasazení běží bez dalšího nastavení. Před nasazením pouštějte
 
 ## Výkonový rozpočet
 
+Naměřeno na nasazeném webu (Lighthouse 12, mobilní profil, teplá edge cache):
+**výkon 99 · přístupnost 100 · best practices 100 · SEO 100**, LCP 2,0 s, CLS 0,053.
+Rozbor a nálezy v [`REVIEW.md`](./REVIEW.md).
+
 | Metrika       | Cíl         | Jak se drží                                                                                 |
 | ------------- | ----------- | ------------------------------------------------------------------------------------------- |
 | LCP           | < 2,0 s     | Hero obrázek `priority`, statické importy s rozměry, fonty přes `next/font` s preloadem     |

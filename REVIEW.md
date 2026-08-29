@@ -252,12 +252,31 @@ Produkční build, Lighthouse 12, mobilní profil, simulovaná pomalá 4G:
 | Best practices | 100         | **100**   | 95+          |
 | SEO            | 100         | **100**   | 95+          |
 
-| Metrika | Před  | Po        | Cíl       |
-| ------- | ----- | --------- | --------- |
-| FCP     | 1,1 s | **0,9 s** | —         |
-| LCP     | 4,1 s | **2,3 s** | < 2,0 s ✗ |
-| CLS     | 0     | **0,053** | < 0,05 ✗  |
-| TBT     | 0 ms  | **0 ms**  | —         |
+| Metrika | Před  | Po        | Cíl      |
+| ------- | ----- | --------- | -------- |
+| FCP     | 1,1 s | **0,9 s** | —        |
+| LCP     | 4,1 s | **2,3 s** | < 2,0 s  |
+| CLS     | 0     | **0,053** | < 0,05 ✗ |
+| TBT     | 0 ms  | **0 ms**  | —        |
+
+### Kontrolní měření na nasazeném webu
+
+`https://opuka-atelier.vercel.app`, tentýž profil, po zahřátí edge cache:
+
+| Kategorie                 | Hodnota           |
+| ------------------------- | ----------------- |
+| Výkon                     | **99**            |
+| Přístupnost               | **100**           |
+| Best practices            | **100**           |
+| SEO                       | **100**           |
+| FCP / LCP                 | 1,0 s / **2,0 s** |
+| CLS / TBT                 | 0,053 / 0 ms      |
+| TTFB kořenového dokumentu | 20 ms             |
+
+První měření hned po nasazení dalo 84 a LCP 4,0 s — trefilo studenou edge cache.
+Ten patnáctibodový rozdíl mezi dvěma běhy je dobrá připomínka, že jedno měření
+Lighthouse není důkaz. Proto to doporučení sledovat 75. percentil skutečných
+návštěv, ne jeden běh.
 
 Testy: 64 unit, 27 e2e (Chromium desktop i mobil), 1 záměrně přeskočený.
 
