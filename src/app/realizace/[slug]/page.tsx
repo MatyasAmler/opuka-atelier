@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               />
             </div>
             <PlateCaption code={project.code}>
-              <T>{project.imageAlt}</T>. Foto: archiv ateliéru, {project.year}.
+              <T>{project.imageAlt}</T>. Snímek ilustrační.
             </PlateCaption>
           </Reveal>
         </div>

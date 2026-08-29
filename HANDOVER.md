@@ -1,5 +1,8 @@
 # Předání webu — návod pro OPUKA
 
+> _Součást studie: takhle vypadá předávací dokument, který by ke skutečné
+> zakázce patřil. Klient je fiktivní, postupy popsané níž ale platí._
+
 Tenhle dokument je psaný pro vás, ne pro programátora. Najdete v něm, kde co je,
 jak se to mění a co dělat, když něco přestane fungovat.
 

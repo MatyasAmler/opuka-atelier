@@ -1,9 +1,24 @@
 # OPUKA — web restaurátorského ateliéru
 
-Web pro OPUKA s.r.o., restaurátorský a kamenický ateliér (Kutná Hora, Praha).
-Next.js 15 + TypeScript + Tailwind CSS 4.
+**Autorská studie.** OPUKA je vymyšlený restaurátorský a kamenický ateliér.
+Zadání jsem si napsal sám — obor, cílové skupiny, obchodní cíle i obsah —
+a pak ho odbavil jako skutečnou zakázku: od strategie přes vizuální identitu
+a copy až po testy, CI a nasazení. Smyslem bylo postavit web na úrovni,
+kterou obhájí rozpočet 300 000 Kč, a to včetně věcí, které nejsou vidět.
+
+Next.js 15 · TypeScript · Tailwind CSS 4 · Lighthouse 99/100/100/100
 
 **Živá verze: https://opuka-atelier.vercel.app**
+
+Firma, lidé, realizace i firemní údaje jsou vymyšlené a fotografie jsou
+ilustrační (viz [`CREDITS.md`](./CREDITS.md)). Kontaktní údaje na webu záměrně
+nikam nevedou — telefon má nepřidělenou předvolbu a e-maily doménu `.example`,
+která je podle RFC 2606 trvale vyhrazená pro dokumentaci.
+
+Kudy se v projektu vyznat: [`BRIEF.md`](./BRIEF.md) je zadání a KPI,
+[`ADR.md`](./ADR.md) deset technických rozhodnutí i s tím, co bylo zamítnuto,
+a [`REVIEW.md`](./REVIEW.md) je vlastní kritická revize — 21 nálezů na vlastní
+práci s naměřenými čísly, včetně pěti věcí, které jsem vědomě neopravil.
 
 Zadání a obchodní cíle: [`BRIEF.md`](./BRIEF.md) · Vizuální směr a tokeny:
 [`DESIGN_DIRECTION.md`](./DESIGN_DIRECTION.md) · Technická rozhodnutí:

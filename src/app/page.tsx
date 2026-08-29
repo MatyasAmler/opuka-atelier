@@ -110,7 +110,7 @@ export default function HomePage() {
             <PlateCaption className="col-main-wide lg:pt-s2 border-t-0 pt-0 lg:border-t">
               <T>
                 Severní portál kostela sv. Jakuba, Kutná Hora. Stav po odkryvu polychromie z roku
-                1497 — pod třemi vrstvami přemaleb z 19. a 20. století. Foto: archiv ateliéru, 2024.
+                1497 — pod třemi vrstvami přemaleb z 19. a 20. století. Snímek ilustrační.
               </T>
             </PlateCaption>
           </div>

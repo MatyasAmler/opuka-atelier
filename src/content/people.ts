@@ -38,8 +38,8 @@ export const people: Person[] = [
       'kostel-svateho-jakuba-kutna-hora',
       'zamek-zleby-balustrada',
     ],
-    email: 'sirotek@opuka.cz',
-    phone: '+420 602 118 774',
+    email: 'sirotek@opuka.example',
+    phone: '+420 123 456 701',
   },
   {
     slug: 'hana-pilatova',
@@ -53,8 +53,8 @@ export const people: Person[] = [
     personal:
       'Vystudovaná chemička, která přešla k restaurování přes analýzu pigmentů. Do zprávy nepustí větu bez čísla.',
     projects: ['zamek-kacina-jizni-kridlo', 'klaster-broumov-ambit', 'olsanske-hrbitovy-nahrobky'],
-    email: 'pilatova@opuka.cz',
-    phone: '+420 602 118 776',
+    email: 'pilatova@opuka.example',
+    phone: '+420 123 456 711',
   },
   {
     slug: 'marek-dohnal',
@@ -68,7 +68,7 @@ export const people: Person[] = [
     personal:
       'Sbírá historická kamenická dláta. Nejstarší kus v jeho sbírce je z první poloviny 19. století a pořád se s ním dá pracovat.',
     projects: ['vlassky-dvur-arkyr', 'vodarenska-vez-kolin', 'dum-u-zlateho-jelena-praha'],
-    email: 'dohnal@opuka.cz',
+    email: 'dohnal@opuka.example',
   },
   {
     slug: 'tomas-rehak',
@@ -82,7 +82,7 @@ export const people: Person[] = [
     personal:
       'Před ateliérem dělal deset let jevištní výpravu. Říká, že rozdíl je hlavně v tom, že štuk musí vydržet.',
     projects: ['kaple-svate-anny-sedlec', 'klaster-broumov-ambit'],
-    email: 'rehak@opuka.cz',
+    email: 'rehak@opuka.example',
   },
   {
     slug: 'eva-koudelkova',
@@ -130,8 +130,8 @@ export const people: Person[] = [
       'Restaurátorské záměry, výkazy výměr, jednání s orgány památkové péče, administrace dotačních titulů.',
     personal: 'Bývalá referentka odboru památkové péče. Ví, jak vypadá spis z druhé strany.',
     projects: ['klaster-broumov-ambit', 'zamek-kacina-jizni-kridlo'],
-    email: 'bendova@opuka.cz',
-    phone: '+420 602 118 779',
+    email: 'bendova@opuka.example',
+    phone: '+420 123 456 721',
   },
   {
     slug: 'daniel-hruby',
@@ -142,7 +142,7 @@ export const people: Person[] = [
     focus: 'Lešení, logistika, koordinace s generálními dodavateli, bezpečnost práce ve výškách.',
     personal: 'Za sedm let na stavbách ateliéru žádný pracovní úraz s pracovní neschopností.',
     projects: ['morovy-sloup-policka', 'hrad-lipnice-obvodove-zdivo'],
-    email: 'hruby@opuka.cz',
+    email: 'hruby@opuka.example',
   },
 ];
 

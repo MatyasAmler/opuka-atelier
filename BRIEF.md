@@ -12,23 +12,23 @@ Sídlo a dílna: Kutná Hora (Sedlec), pobočná dílna Praha 7 (Holešovice).
 Založeno 2006. Zakladatel a garant: **akad. soch. Vojtěch Sirotek**, restaurátor s licencí
 Ministerstva kultury ČR pro restaurování kamenných a štukových památek.
 
-| Ukazatel | Hodnota |
-| --- | --- |
-| Zaměstnanci | 26 (9 licencovaných restaurátorů, 7 kameníků, 4 štukatéři, 3 projekce a rozpočty, 3 provoz) |
-| Obrat 2025 | 41,2 mil. Kč |
-| Průměrná zakázka | 1,8 mil. Kč (rozptyl 180 tis. – 9,4 mil.) |
-| Dokončených akcí | 214 od roku 2006 |
-| Vlastní zázemí | kamenická dílna 620 m², štukatérská dílna, laboratoř pro odběry a analýzy, skladová deponie |
-| Certifikace | licence MK ČR (9×), pojištění odpovědnosti 30 mil. Kč, ISO 9001 |
+| Ukazatel         | Hodnota                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| Zaměstnanci      | 26 (9 licencovaných restaurátorů, 7 kameníků, 4 štukatéři, 3 projekce a rozpočty, 3 provoz) |
+| Obrat 2025       | 41,2 mil. Kč                                                                                |
+| Průměrná zakázka | 1,8 mil. Kč (rozptyl 180 tis. – 9,4 mil.)                                                   |
+| Dokončených akcí | 214 od roku 2006                                                                            |
+| Vlastní zázemí   | kamenická dílna 620 m², štukatérská dílna, laboratoř pro odběry a analýzy, skladová deponie |
+| Certifikace      | licence MK ČR (9×), pojištění odpovědnosti 30 mil. Kč, ISO 9001                             |
 
 ### Trh a odbytové kanály
 
-| Segment | Podíl obratu | Jak se zakázka získává |
-| --- | --- | --- |
-| Veřejné zakázky (města, kraje, NPÚ) | 46 % | otevřená a zjednodušená podlimitní řízení, hodnotí se reference a kvalifikace |
-| Církevní správci (biskupství, farnosti, řády) | 24 % | doporučení, dlouhodobé vztahy, dotační tituly |
-| Soukromí vlastníci památek a nemovitostí v PZ/PR | 18 % | doporučení architekta, vyhledávání na webu |
-| Generální dodavatelé staveb (subdodávka) | 12 % | poptávka do rozpočtu, tlak na cenu |
+| Segment                                          | Podíl obratu | Jak se zakázka získává                                                        |
+| ------------------------------------------------ | ------------ | ----------------------------------------------------------------------------- |
+| Veřejné zakázky (města, kraje, NPÚ)              | 46 %         | otevřená a zjednodušená podlimitní řízení, hodnotí se reference a kvalifikace |
+| Církevní správci (biskupství, farnosti, řády)    | 24 %         | doporučení, dlouhodobé vztahy, dotační tituly                                 |
+| Soukromí vlastníci památek a nemovitostí v PZ/PR | 18 %         | doporučení architekta, vyhledávání na webu                                    |
+| Generální dodavatelé staveb (subdodávka)         | 12 %         | poptávka do rozpočtu, tlak na cenu                                            |
 
 ### Konkurence
 
@@ -40,7 +40,7 @@ Ministerstva kultury ČR pro restaurování kamenných a štukových památek.
    podle památkového zákona.
 4. **Zahraniční ateliéry (AT, DE)** — jen u prestižních akcí, cenově mimo běžný rozpočet.
 
-**Kde je OPUKA jiná:** má současně licenci, vlastní laboratoř průzkumů *a* kapacitu na akci
+**Kde je OPUKA jiná:** má současně licenci, vlastní laboratoř průzkumů _a_ kapacitu na akci
 za 5 mil. Kč. To je v ČR kombinace, kterou má odhadem 8–12 subjektů.
 
 ### Proč nový web
@@ -53,7 +53,7 @@ Konkrétní obchodní bolesti, které klient formuloval:
 - **Reference se nedají doložit.** Do každé nabídky ve veřejné zakázce se referenční list
   skládá ručně z PDF a fotek na disku. Trvá to 2–3 hodiny na jednu akci.
 - **Architekti si ateliér neumí zařadit.** Nevidí metodiku, technologie, ani to, že ateliér
-  dělá průzkum *před* projektem — a tak ho volají pozdě, kdy už se rozhodlo špatně.
+  dělá průzkum _před_ projektem — a tak ho volají pozdě, kdy už se rozhodlo špatně.
 - **Nikdo se nehlásí do dílny.** Průměrný věk kameníka v ateliéru je 47 let. Nábor přes
   úřad práce nefunguje, obor není vidět.
 
@@ -62,6 +62,7 @@ Konkrétní obchodní bolesti, které klient formuloval:
 ## 2. Cílové skupiny
 
 ### A. Investiční referent / správce majetku (města, kraje, NPÚ, biskupství)
+
 Věk 40–60. Rozhoduje se v riziku: podepisuje smlouvu na veřejné peníze pod dohledem
 památkářů a kontrolního orgánu. **Motivace:** neudělat chybu, mít doložitelné podklady,
 projít kontrolou dotace. **Co potřebuje na webu:** reference filtrovatelné podle typu
@@ -70,6 +71,7 @@ konkrétního člověka, IČO a fakturační údaje. **Bariéra:** obava, že �
 velkou akci a papíry.
 
 ### B. Architekt / projektant obnovy
+
 Věk 30–50. Hledá partnera, kterého může doporučit investorovi a jehož jméno unese
 v projektové dokumentaci. **Motivace:** technická jistota, aby mu z toho za dva roky
 nevylezla vada. **Co potřebuje:** metodiku, konkrétní technologie a materiály, řezy
@@ -77,6 +79,7 @@ a detaily, ukázku restaurátorské zprávy, ochotu jít na průzkum před proje
 **Bariéra:** marketingové řeči bez technického obsahu — okamžitě ztratí důvěru.
 
 ### C. Soukromý vlastník památky nebo domu v památkové zóně
+
 Věk 45–65. Zdědil nebo koupil objekt, dostal od památkářů závazné stanovisko a neví,
 co teď. **Motivace:** nezkazit to, vejít se do rozpočtu, mít průvodce procesem.
 **Co potřebuje:** vysvětlený postup od průzkumu po předání, orientační cenové rozpětí,
@@ -84,6 +87,7 @@ odpovědi na „musím to vůbec dělat takhle draho?", příběhy podobných ob
 **Bariéra:** strach z otevřeného účtu a z toho, že bude za hlupáka.
 
 ### D. Uchazeč o práci — kameník, štukatér, restaurátor, absolvent
+
 Věk 20–35. Hledá dílnu, kde se něco naučí a kde práce dává smysl.
 **Motivace:** řemeslo, mistr, který ho naučí, práce, kterou je vidět.
 **Co potřebuje:** vidět dílnu, lidi, konkrétní zakázky, férově napsané podmínky.
@@ -116,6 +120,7 @@ vlastní laboratoř průzkumů a kapacitu na vícemilionovou akci — takže inv
 odbornost solitérního restaurátora a jistotu velké firmy zároveň.
 
 **Důkazy (proof points), které musí být na webu vidět, ne jen tvrzené:**
+
 - 9 licencí MK ČR se jmény a čísly
 - vlastní laboratoř: mikroskopie, stratigrafie, analýza solí a pojiv
 - 214 dokončených akcí, z toho 61 národních kulturních památek
@@ -130,15 +135,16 @@ s pomníky; levná varianta.
 
 ## 5. Tone of voice
 
-| Jsme | Nejsme |
-| --- | --- |
-| Věcní. Číslo, materiál, rok, lokalita. | Superlativní. „Špičkové", „komplexní", „inovativní". |
-| Řemeslně přesní. „Vápenná malta s hydraulickou přísadou." | Vágní. „Moderní materiály." |
-| Klidní. Památka stojí 600 let, nespěcháme. | Urgentní. „Nezmeškejte!", „Rezervujte ihned!" |
-| Ochotní vysvětlit. Vlastníkovi i architektovi. | Povýšení. Odbornost není zbraň proti laikovi. |
-| Otevření o riziku. „Tohle se nedá odhadnout bez sondy." | Slibující jistotu, kterou nemáme. |
+| Jsme                                                      | Nejsme                                               |
+| --------------------------------------------------------- | ---------------------------------------------------- |
+| Věcní. Číslo, materiál, rok, lokalita.                    | Superlativní. „Špičkové", „komplexní", „inovativní". |
+| Řemeslně přesní. „Vápenná malta s hydraulickou přísadou." | Vágní. „Moderní materiály."                          |
+| Klidní. Památka stojí 600 let, nespěcháme.                | Urgentní. „Nezmeškejte!", „Rezervujte ihned!"        |
+| Ochotní vysvětlit. Vlastníkovi i architektovi.            | Povýšení. Odbornost není zbraň proti laikovi.        |
+| Otevření o riziku. „Tohle se nedá odhadnout bez sondy."   | Slibující jistotu, kterou nemáme.                    |
 
 **Tvrdá pravidla copy:**
+
 - Žádná věta nesmí být pravdivá i o konkurenci. Když ano, škrtá se.
 - Každé tvrzení o kvalitě má vedle sebe číslo, jméno nebo rok.
 - Odborný termín se při prvním použití vysvětlí v jedné vedlejší větě.
@@ -149,13 +155,13 @@ s pomníky; levná varianta.
 
 ## 6. Obchodní cíle a KPI
 
-| # | Cíl | Baseline (2026) | Cíl za 9 měsíců | Jak měříme |
-| --- | --- | --- | --- | --- |
-| **C1** | Zvýšit počet **kvalifikovaných** poptávek | 4 / měsíc, z toho 1,6 v profilu | **11 / měsíc, z toho ≥ 8,8 v profilu** | odeslání formuláře Poptávka s vyplněným typem objektu; „v profilu" = památkově chráněný objekt nebo rozpočet ≥ 500 tis. Kč |
-| **C2** | Snížit podíl poptávek mimo profil | 60 % | **≤ 20 %** | poměr z C1; formulář filtruje strukturou otázek |
-| **C3** | Zkrátit sestavení referenčního listu pro veřejnou zakázku | 2–3 h | **≤ 15 min** | 100 % realizací dostupných jako strukturovaná stránka s tiskovým stylem; měřeno stopkami u 5 nabídek |
-| **C4** | Nábor do dílny | 0 uchazečů / rok z webu | **6 kvalifikovaných uchazečů / rok** | odeslání formuláře s vyplněnou pozicí |
-| **C5** | Organický vstup architektů a projektantů | neměřeno | **1 200 relací / měsíc na `/remeslo` a `/realizace`** | analytika bez cookies (Plausible), cíl na stránku |
+| #      | Cíl                                                       | Baseline (2026)                 | Cíl za 9 měsíců                                       | Jak měříme                                                                                                                 |
+| ------ | --------------------------------------------------------- | ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **C1** | Zvýšit počet **kvalifikovaných** poptávek                 | 4 / měsíc, z toho 1,6 v profilu | **11 / měsíc, z toho ≥ 8,8 v profilu**                | odeslání formuláře Poptávka s vyplněným typem objektu; „v profilu" = památkově chráněný objekt nebo rozpočet ≥ 500 tis. Kč |
+| **C2** | Snížit podíl poptávek mimo profil                         | 60 %                            | **≤ 20 %**                                            | poměr z C1; formulář filtruje strukturou otázek                                                                            |
+| **C3** | Zkrátit sestavení referenčního listu pro veřejnou zakázku | 2–3 h                           | **≤ 15 min**                                          | 100 % realizací dostupných jako strukturovaná stránka s tiskovým stylem; měřeno stopkami u 5 nabídek                       |
+| **C4** | Nábor do dílny                                            | 0 uchazečů / rok z webu         | **6 kvalifikovaných uchazečů / rok**                  | odeslání formuláře s vyplněnou pozicí                                                                                      |
+| **C5** | Organický vstup architektů a projektantů                  | neměřeno                        | **1 200 relací / měsíc na `/remeslo` a `/realizace`** | analytika bez cookies (Plausible), cíl na stránku                                                                          |
 
 **Podpůrné metriky (nikoli cíl sám o sobě):** míra dokončení formuláře ≥ 55 %,
 podíl návštěv s hloubkou ≥ 3 stránky ≥ 30 %, LCP < 2,0 s na 75. percentilu.
@@ -194,19 +200,19 @@ Obsah: manifest v jedné větě; pás čísel (214 akcí / 61 NKP / 9 licencí /
 tři nejsilnější realizace jako plnokrevné případovky, ne dlaždice; přímý vstup do
 segmentů (investor / architekt / vlastník) s odkazem na relevantní stránku; výřez
 metodiky; poslední text ze Žurnálu; kontakt na konkrétní lidi.
-*Konverze:* rozcestí, ne formulář. Formulář má vlastní stránku.
+_Konverze:_ rozcestí, ne formulář. Formulář má vlastní stránku.
 
 **`/realizace`** — hlavní důkazní materiál a nejnavštěvovanější stránka pro segment A.
 Obsah: filtr podle **typu památky** (sakrální / světská / drobná architektura / veřejný
 prostor), **technologie** (kámen, štuk, omítka, zdivo, kov) a **roku**; 12 akcí,
 stránkování po 6; každá karta nese investora, rok, rozsah a technologii — tedy přesně
 to, co jde vyplnit do referenčního listu. Prázdný stav filtru je napsaný, ne „nic nenalezeno".
-*Konverze:* přechod na detail → poptávka.
+_Konverze:_ přechod na detail → poptávka.
 
 **`/realizace/[slug]`** — reference v podobě, ve které ji lze přiložit k nabídce.
 Obsah: hlavička s tabulkou (investor, rok, rozsah v m², doba, kategorie rozpočtu,
-odpovědný restaurátor, licence); *výchozí stav* — co bylo špatně; *průzkum* — co ukázaly
-sondy; *zásah* — technologie krok za krokem; *výsledek* + citace investora; související akce.
+odpovědný restaurátor, licence); _výchozí stav_ — co bylo špatně; _průzkum_ — co ukázaly
+sondy; _zásah_ — technologie krok za krokem; _výsledek_ + citace investora; související akce.
 Tisková stylizace, aby se dala vytisknout do přílohy nabídky.
 
 **`/sluzby`** — pro vlastníka a generálního dodavatele: co si u nás lze objednat a co to
@@ -247,16 +253,16 @@ pod čarou), podmínky užití, prohlášení o přístupnosti (WCAG 2.2 AA).
 
 ## 8. Rozsah dodávky a rozpočet 300 000 Kč bez DPH
 
-| Položka | Rozsah | Cena |
-| --- | --- | --- |
-| Strategie, zadání, obsahová architektura | 3 dny | 24 000 |
-| Copywriting (14 stránek, 12 realizací, 6 článků) | 8 dní | 64 000 |
-| Vizuální identita (logotyp, paleta, typografie, ikonografie, mřížka) | 4 dny | 40 000 |
-| Design systém a UI design | 6 dní | 60 000 |
-| Frontend implementace (Next.js, komponenty, animace, a11y) | 9 dní | 84 000 |
-| Testy, CI, výkon, SEO, nasazení | 2 dny | 20 000 |
-| Předání, dokumentace, školení | 1 den | 8 000 |
-| **Celkem** | **33 dní** | **300 000 Kč bez DPH** |
+| Položka                                                              | Rozsah     | Cena                   |
+| -------------------------------------------------------------------- | ---------- | ---------------------- |
+| Strategie, zadání, obsahová architektura                             | 3 dny      | 24 000                 |
+| Copywriting (14 stránek, 12 realizací, 6 článků)                     | 8 dní      | 64 000                 |
+| Vizuální identita (logotyp, paleta, typografie, ikonografie, mřížka) | 4 dny      | 40 000                 |
+| Design systém a UI design                                            | 6 dní      | 60 000                 |
+| Frontend implementace (Next.js, komponenty, animace, a11y)           | 9 dní      | 84 000                 |
+| Testy, CI, výkon, SEO, nasazení                                      | 2 dny      | 20 000                 |
+| Předání, dokumentace, školení                                        | 1 den      | 8 000                  |
+| **Celkem**                                                           | **33 dní** | **300 000 Kč bez DPH** |
 
 **Není součástí:** fotografie (klient dodá vlastní fotodokumentaci — do doby dodání
 web používá generované materiálové plochy a kresby, viz `HANDOVER.md`), překlad do EN
@@ -266,13 +272,13 @@ web používá generované materiálové plochy a kresby, viz `HANDOVER.md`), p�
 
 ## 9. Rizika
 
-| Riziko | Dopad | Opatření |
-| --- | --- | --- |
-| Klient nedodá fotodokumentaci včas | vizuál působí prázdně | vizuální jazyk stojí na kresbě a materiálové ploše, fotka je bonus, ne nosník |
-| Formulář se zaplní spamem | ateliér přestane číst poptávky | honeypot + časová past + rate limit + serverová validace |
-| Obsah zestárne | web ztratí důvěryhodnost | HANDOVER popisuje přidání realizace jako 10minutový úkon v jednom souboru |
-| Investor tiskne referenci a rozsype se to | ztráta hlavního use-casu C3 | tiskový stylesheet je součást dodávky a testuje se |
+| Riziko                                    | Dopad                          | Opatření                                                                      |
+| ----------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------- |
+| Klient nedodá fotodokumentaci včas        | vizuál působí prázdně          | vizuální jazyk stojí na kresbě a materiálové ploše, fotka je bonus, ne nosník |
+| Formulář se zaplní spamem                 | ateliér přestane číst poptávky | honeypot + časová past + rate limit + serverová validace                      |
+| Obsah zestárne                            | web ztratí důvěryhodnost       | HANDOVER popisuje přidání realizace jako 10minutový úkon v jednom souboru     |
+| Investor tiskne referenci a rozsype se to | ztráta hlavního use-casu C3    | tiskový stylesheet je součást dodávky a testuje se                            |
 
 ---
 
-*Schváleno klientem dne: ______________*
+_Schváleno klientem dne: _______________

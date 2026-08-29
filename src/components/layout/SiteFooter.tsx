@@ -118,7 +118,6 @@ export function SiteFooter() {
             <span className="label-meta text-ink block">Firemní údaje</span>
             <span className="mt-s2 block">IČO {site.ico}</span>
             <span className="block">DIČ {site.dic}</span>
-            <span className="block">Datová schránka {site.dataBox}</span>
           </div>
         </div>
 
@@ -128,6 +127,18 @@ export function SiteFooter() {
           </p>
           <p className="label-meta">
             Web běží bez marketingových cookies. Analytika bez osobních údajů.
+          </p>
+        </div>
+
+        {/* OPUKA je autorská studie. Poznámka je součástí webu, ne poznámkou
+            v repozitáři — na veřejné adrese se nesmí nikdo splést. */}
+        <div className="border-rule mt-s5 pt-s5 border-t">
+          <p className="text-micro text-faint max-w-[78ch] leading-relaxed">
+            <T>
+              Autorská studie. OPUKA není existující firma — název, lidé, realizace i firemní údaje
+              jsou vymyšlené a fotografie jsou ilustrační. Web vznikl jako ukázka práce; kontaktní
+              údaje záměrně nikam nevedou.
+            </T>
           </p>
         </div>
       </div>

@@ -24,9 +24,8 @@ const invoicing = [
   },
   { label: 'IČO', value: site.ico },
   { label: 'DIČ', value: site.dic },
-  { label: 'Datová schránka', value: site.dataBox },
-  { label: 'Bankovní spojení', value: site.bank },
-  { label: 'Zápis', value: 'Obchodní rejstřík vedený u Městského soudu v Praze, oddíl C' },
+  { label: 'Splatnost faktur', value: site.invoiceTerms },
+  { label: 'Zápis', value: 'Obchodní rejstřík, oddíl C (údaj ilustrační)' },
   { label: 'Pojištění odpovědnosti', value: site.insurance },
 ];
 

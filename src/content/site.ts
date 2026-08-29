@@ -13,19 +13,26 @@ export const site = {
   founded: 2006,
   locale: 'cs-CZ',
   lang: 'cs',
-  ico: '27584119',
-  dic: 'CZ27584119',
-  dataBox: 'k7ie2fx',
-  bank: '2801447396 / 2010, Fio banka',
+  /**
+   * Firemní údaje jsou ilustrační — OPUKA je studie, ne existující firma.
+   * Identifikátory jsou proto voleny tak, aby nemohly nikam vést:
+   * IČO neprojde kontrolním součtem, telefon má předvolbu 1xx, která není
+   * v ČR přidělena účastnickým číslům, a doména `.example` je podle RFC 2606
+   * trvale vyhrazená pro dokumentaci a nelze ji registrovat.
+   * Číslo účtu ani datová schránka na webu nejsou vůbec.
+   */
+  ico: '12345678',
+  dic: 'CZ12345678',
+  invoiceTerms: 'Splatnost 30 dnů od doručení',
   insurance: '30 mil. Kč, Kooperativa pojišťovna',
   warrantyMonths: 60,
 
   contact: {
-    phone: '+420 327 512 640',
-    phoneHref: '+420327512640',
-    email: 'atelier@opuka.cz',
-    inquiryEmail: 'poptavky@opuka.cz',
-    careersEmail: 'dilna@opuka.cz',
+    phone: '+420 123 456 789',
+    phoneHref: '+420123456789',
+    email: 'atelier@opuka.example',
+    inquiryEmail: 'poptavky@opuka.example',
+    careersEmail: 'dilna@opuka.example',
   },
 
   workshops: [
@@ -61,11 +68,6 @@ export const site = {
     },
     { value: 26, label: 'lidí v ateliéru', note: 'z toho 16 v dílnách' },
   ],
-
-  social: {
-    instagram: 'https://www.instagram.com/opuka.atelier',
-    linkedin: 'https://www.linkedin.com/company/opuka-atelier',
-  },
 } as const;
 
 /** Segmenty návštěvníků — rozcestník na domovské stránce. */

@@ -96,7 +96,6 @@ export function organizationJsonLd() {
       latitude: site.workshops[0].geo.lat,
       longitude: site.workshops[0].geo.lng,
     },
-    sameAs: [site.social.instagram, site.social.linkedin],
     makesOffer: [
       'Restaurátorský průzkum',
       'Restaurování kamene',

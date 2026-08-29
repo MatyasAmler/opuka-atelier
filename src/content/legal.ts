@@ -156,7 +156,7 @@ export const terms: LegalDoc = {
     { kind: 'h2', text: 'Provozovatel' },
     {
       kind: 'p',
-      text: `Web provozuje ${site.legalName}, IČO ${site.ico}, se sídlem ${address}, zapsaná v obchodním rejstříku vedeném u Městského soudu v Praze.`,
+      text: `Web provozuje ${site.legalName}, IČO ${site.ico}, se sídlem ${address}. Poznámka: OPUKA je autorská studie, nikoli existující obchodní společnost — firemní údaje na tomto webu jsou ilustrační.`,
     },
 
     { kind: 'h2', text: 'Obsah a autorská práva' },
