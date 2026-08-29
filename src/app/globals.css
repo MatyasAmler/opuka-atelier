@@ -606,51 +606,48 @@
    POHYB
    ========================================================================== */
 
-@keyframes opuka-reveal {
+/* Odkrývání při scrollu.
+   Výchozí stav je VIDITELNÝ — do stavu „pending" prvek převede až skript
+   v prohlížeči, a jen pokud je pod výřezem. Bez JavaScriptu tedy nikdy
+   nezůstane nic skryté. Viz components/motion/Reveal.tsx. */
+[data-reveal] {
+  transition:
+    opacity var(--d-slow) var(--e-out),
+    transform var(--d-slow) var(--e-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 0.75rem));
+}
+
+[data-reveal='pending'][data-draw] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes opuka-page-enter {
   from {
     opacity: 0;
-    transform: translateY(0.75rem);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
-@keyframes opuka-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.page-enter {
+  animation: opuka-page-enter var(--d-base) var(--e-out) both;
 }
 
-@keyframes opuka-shimmer {
-  from {
-    background-position: -140% 0;
-  }
-  to {
-    background-position: 240% 0;
-  }
-}
-
-/* Skeleton pro načítání seznamu realizací. */
-.skeleton {
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      color-mix(in srgb, var(--c-ink) 6%, transparent) 50%,
-      transparent 100%
-    ),
-    var(--c-surface-sunken);
-  background-size: 220% 100%;
-  animation: opuka-shimmer 1.5s var(--e-in-out) infinite;
-}
-
-/* Jediné místo, kde se pohyb vypíná — platí pro CSS i pro Framer Motion,
-   který si `prefers-reduced-motion` čte sám přes hook useReducedMotion. */
+/* Jediné místo, kde se pohyb vypíná. Skripty (Reveal, CountUp, ReadingProgress)
+   si `prefers-reduced-motion` čtou samy přes matchMedia a prvek ani neschovají. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -665,9 +662,6 @@
     scroll-behavior: auto !important;
   }
 
-  .skeleton {
-    animation: none;
-  }
 }
 
 /* ==========================================================================

@@ -20,7 +20,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label={t.nav.breadcrumb} className={cn('label-meta', className)} data-print="hide">
-      <ol className="flex flex-wrap items-center gap-x-s2 gap-y-s1">
+      <ol className="gap-x-s2 gap-y-s1 flex flex-wrap items-center">
         <li>
           <Link href="/" className="link-rule">
             {t.nav.home}
@@ -29,7 +29,7 @@ export function Breadcrumbs({
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
-            <li key={item.href} className="flex items-center gap-x-s2">
+            <li key={item.href} className="gap-x-s2 flex items-center">
               <span aria-hidden="true" className="text-rule-strong">
                 /
               </span>
@@ -74,19 +74,19 @@ export function Pagination<T>({
 
   return (
     <nav aria-label={t.pagination.label} className={cn('', className)} data-print="hide">
-      <ul className="border-rule flex items-center justify-between gap-s4 border-t pt-s4">
+      <ul className="border-rule gap-s4 pt-s4 flex items-center justify-between border-t">
         <li>
           {page.hasPrev ? (
             <Link
               href={href(page.page - 1)}
               rel="prev"
-              className="label-meta link-rule inline-flex items-center gap-s2"
+              className="label-meta link-rule gap-s2 inline-flex items-center"
             >
               <Icon name="sipka" className="size-4 rotate-180" />
               {t.pagination.prev}
             </Link>
           ) : (
-            <span className="label-meta text-faint/60 inline-flex items-center gap-s2">
+            <span className="label-meta text-faint/60 gap-s2 inline-flex items-center">
               <Icon name="sipka" className="size-4 rotate-180" />
               {t.pagination.prev}
             </span>
@@ -94,7 +94,7 @@ export function Pagination<T>({
         </li>
 
         <li>
-          <ol className="flex items-center gap-s1">
+          <ol className="gap-s1 flex items-center">
             {numbers.map((n, i) =>
               n === null ? (
                 <li key={`gap-${i}`} className="label-meta text-faint px-s1">
@@ -126,13 +126,13 @@ export function Pagination<T>({
             <Link
               href={href(page.page + 1)}
               rel="next"
-              className="label-meta link-rule inline-flex items-center gap-s2"
+              className="label-meta link-rule gap-s2 inline-flex items-center"
             >
               {t.pagination.next}
               <Icon name="sipka" className="size-4" />
             </Link>
           ) : (
-            <span className="label-meta text-faint/60 inline-flex items-center gap-s2">
+            <span className="label-meta text-faint/60 gap-s2 inline-flex items-center">
               {t.pagination.next}
               <Icon name="sipka" className="size-4" />
             </span>

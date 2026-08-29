@@ -33,7 +33,9 @@ export function pageMeta({
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = truncate(description, 158);
-  const images = image ? [{ url: absoluteUrl(image), width: 1200, height: 630, alt: title }] : undefined;
+  const images = image
+    ? [{ url: absoluteUrl(image), width: 1200, height: 630, alt: title }]
+    : undefined;
 
   return {
     title,

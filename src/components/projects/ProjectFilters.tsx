@@ -33,11 +33,11 @@ export function ProjectFilters({
       action="/realizace"
       method="get"
       data-print="hide"
-      className="border-rule border-y py-s4"
+      className="border-rule py-s4 border-y"
       aria-label={t.filters.title}
     >
-      <div className="flex flex-col gap-s4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="grid gap-s4 sm:grid-cols-3 lg:max-w-3xl lg:flex-1">
+      <div className="gap-s4 flex flex-col lg:flex-row lg:items-end lg:justify-between">
+        <div className="gap-s4 grid sm:grid-cols-3 lg:max-w-3xl lg:flex-1">
           <Select
             name="typ"
             label={t.filters.type}
@@ -61,7 +61,7 @@ export function ProjectFilters({
           />
         </div>
 
-        <div className="flex items-center gap-s4">
+        <div className="gap-s4 flex items-center">
           <p className="label-meta" role="status" aria-live="polite">
             <span className="text-accent">{resultCount}</span>{' '}
             {resultCount === 1
@@ -78,10 +78,7 @@ export function ProjectFilters({
           )}
 
           <noscript>
-            <button
-              type="submit"
-              className="bg-accent text-accent-ink label-meta px-s3 py-s2"
-            >
+            <button type="submit" className="bg-accent text-accent-ink label-meta px-s3 py-s2">
               Použít filtr
             </button>
           </noscript>
@@ -111,13 +108,13 @@ function Select({
       <label htmlFor={id} className="label-meta block">
         {label}
       </label>
-      <div className="relative mt-s2">
+      <div className="mt-s2 relative">
         <select
           id={id}
           name={name}
           defaultValue={value}
           onChange={onChange}
-          className="border-rule hover:border-rule-strong focus-visible:border-accent text-small w-full appearance-none border bg-transparent py-s2 pl-s3 pr-s7 transition-colors duration-[--d-fast]"
+          className="border-rule hover:border-rule-strong focus-visible:border-accent text-small py-s2 pl-s3 pr-s7 w-full appearance-none border bg-transparent transition-colors duration-[--d-fast]"
         >
           <option value="">{t.filters.all}</option>
           {options.map((option) => (
@@ -129,7 +126,7 @@ function Select({
         <svg
           viewBox="0 0 12 12"
           aria-hidden="true"
-          className="text-faint pointer-events-none absolute right-s3 top-1/2 size-3 -translate-y-1/2"
+          className="text-faint right-s3 pointer-events-none absolute top-1/2 size-3 -translate-y-1/2"
         >
           <path d="M2 4.5 6 8.5 10 4.5" stroke="currentColor" strokeWidth="1.25" fill="none" />
         </svg>

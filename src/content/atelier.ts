@@ -74,10 +74,46 @@ export const labMethods: LabMethod[] = [
 ];
 
 export const equipment = [
-  { group: 'Kamenická dílna Sedlec', items: ['620 m² haly', 'Mostový jeřáb 5 t', 'Pila na kámen 1 600 mm', 'Mikropískovací kabina', 'Deponie 180 t kamene', 'Sušárna'] },
-  { group: 'Štukatérská dílna Praha', items: ['Modelárna 140 m²', 'Formovna se silikonovou linkou', 'Vakuová odvzdušňovací komora', 'Archiv 340 historických forem'] },
-  { group: 'Laboratoř', items: ['Optický mikroskop 400×', 'Analytické váhy 0,1 mg', 'Sušárna a muflová pec', 'Konduktometr', 'Sada sít pro zrnitostní rozbor'] },
-  { group: 'Terén', items: ['Fotogrammetrická sestava', 'Dron pro plášťové snímkování', 'Termokamera', 'Odvrtávací souprava pro vlhkostní profily', '2× montážní plošina do 22 m'] },
+  {
+    group: 'Kamenická dílna Sedlec',
+    items: [
+      '620 m² haly',
+      'Mostový jeřáb 5 t',
+      'Pila na kámen 1 600 mm',
+      'Mikropískovací kabina',
+      'Deponie 180 t kamene',
+      'Sušárna',
+    ],
+  },
+  {
+    group: 'Štukatérská dílna Praha',
+    items: [
+      'Modelárna 140 m²',
+      'Formovna se silikonovou linkou',
+      'Vakuová odvzdušňovací komora',
+      'Archiv 340 historických forem',
+    ],
+  },
+  {
+    group: 'Laboratoř',
+    items: [
+      'Optický mikroskop 400×',
+      'Analytické váhy 0,1 mg',
+      'Sušárna a muflová pec',
+      'Konduktometr',
+      'Sada sít pro zrnitostní rozbor',
+    ],
+  },
+  {
+    group: 'Terén',
+    items: [
+      'Fotogrammetrická sestava',
+      'Dron pro plášťové snímkování',
+      'Termokamera',
+      'Odvrtávací souprava pro vlhkostní profily',
+      '2× montážní plošina do 22 m',
+    ],
+  },
 ];
 
 export const values = [

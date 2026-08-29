@@ -6,7 +6,7 @@ import atelierSochar from '@/assets/img/atelier-sochar.jpg';
 import matKamen from '@/assets/img/mat-kamen.jpg';
 
 import { CountUp } from '@/components/motion/CountUp';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Reveal, Stagger } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/ui/navigation';
 import {
   ButtonLink,
@@ -70,8 +70,8 @@ export default function AtelierPage() {
           />
           <PlateCaption>
             <T>
-              Kamenická dílna Sedlec. Ruční nářadí je pořád základ — strojní opracování hrany
-              kvádru zvládne za minutu to, co pak nikdo nespraví.
+              Kamenická dílna Sedlec. Ruční nářadí je pořád základ — strojní opracování hrany kvádru
+              zvládne za minutu to, co pak nikdo nespraví.
             </T>
           </PlateCaption>
         </Reveal>
@@ -82,15 +82,18 @@ export default function AtelierPage() {
         <h2 id="cisla-atelier" className="sr-only">
           Ateliér v číslech
         </h2>
-        <Stagger as="ul" className="border-rule grid grid-cols-2 gap-s6 border-t pt-s5 lg:grid-cols-4">
+        <Stagger
+          as="ul"
+          className="border-rule gap-s6 pt-s5 grid grid-cols-2 border-t lg:grid-cols-4"
+        >
           {site.stats.map((stat) => (
-            <StaggerItem as="li" key={stat.label}>
+            <li key={stat.label}>
               <p className="heading-1 text-accent tabular-nums">
                 <CountUp value={stat.value} />
               </p>
               <p className="text-small text-ink mt-s2 max-w-[18ch]">{stat.label}</p>
               <p className="label-meta mt-s1">{stat.note}</p>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -106,11 +109,7 @@ export default function AtelierPage() {
 
         <Stagger as="ol" className="mt-s8 border-rule border-t">
           {timeline.map((milestone) => (
-            <StaggerItem
-              as="li"
-              key={milestone.year}
-              className="border-rule grid-sheet items-start border-b py-s5"
-            >
+            <li key={milestone.year} className="border-rule grid-sheet py-s5 items-start border-b">
               <p className="label-meta col-legend text-accent lg:pt-s2">{milestone.year}</p>
               <h3 className="heading-3 col-main lg:col-span-4">
                 <T>{milestone.title}</T>
@@ -118,7 +117,7 @@ export default function AtelierPage() {
               <p className="text-small text-muted col-span-full max-w-[54ch] lg:col-start-8 lg:col-end-13">
                 <T>{milestone.text}</T>
               </p>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -131,12 +130,12 @@ export default function AtelierPage() {
             <h2 id="laborator" className="heading-2 max-w-[20ch]">
               <T>Rozbor do pěti dnů, ne do tří týdnů</T>
             </h2>
-            <div className="text-muted mt-s5 flex max-w-[54ch] flex-col gap-s4">
+            <div className="text-muted mt-s5 gap-s4 flex max-w-[54ch] flex-col">
               <p>
                 <T>
-                  Do roku 2012 jsme každý rozbor zadávali externě a čekali tři týdny. Když se
-                  během zásahu objevila nálezová situace, znamenalo to zastavení prací na
-                  neurčito. Proto máme laboratoř vlastní.
+                  Do roku 2012 jsme každý rozbor zadávali externě a čekali tři týdny. Když se během
+                  zásahu objevila nálezová situace, znamenalo to zastavení prací na neurčito. Proto
+                  máme laboratoř vlastní.
                 </T>
               </p>
               <p>
@@ -149,7 +148,7 @@ export default function AtelierPage() {
             </div>
           </div>
 
-          <figure className="col-span-full mt-s6 lg:col-start-10 lg:col-end-13 lg:mt-0">
+          <figure className="mt-s6 col-span-full lg:col-start-10 lg:col-end-13 lg:mt-0">
             <Image
               src={matKamen}
               alt="Plocha ručně opracovaného kamene v šikmém světle"
@@ -165,7 +164,7 @@ export default function AtelierPage() {
 
         <ul className="border-rule mt-s8 grid border-t sm:grid-cols-2 lg:grid-cols-3">
           {labMethods.map((method) => (
-            <li key={method.name} className="border-rule border-b py-s5 pr-s5">
+            <li key={method.name} className="border-rule py-s5 pr-s5 border-b">
               <h3 className="heading-3 max-w-[20ch]">{method.name}</h3>
               <p className="text-small text-muted mt-s2 max-w-[34ch]">
                 <T>{method.what}</T>
@@ -191,7 +190,7 @@ export default function AtelierPage() {
               </T>
             </p>
           </div>
-          <figure className="col-span-full mt-s6 lg:col-start-9 lg:col-end-13 lg:mt-0">
+          <figure className="mt-s6 col-span-full lg:col-start-9 lg:col-end-13 lg:mt-0">
             <Image
               src={atelierSochar}
               alt="Štukatér modeluje sádrový model ornamentu"
@@ -205,11 +204,11 @@ export default function AtelierPage() {
           </figure>
         </div>
 
-        <div className="mt-s8 grid gap-s7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-s8 gap-s7 grid sm:grid-cols-2 lg:grid-cols-4">
           {equipment.map((group) => (
             <div key={group.group}>
-              <h3 className="label-meta border-rule border-b pb-s2">{group.group}</h3>
-              <ul className="mt-s3 flex flex-col gap-s2">
+              <h3 className="label-meta border-rule pb-s2 border-b">{group.group}</h3>
+              <ul className="mt-s3 gap-s2 flex flex-col">
                 {group.items.map((item) => (
                   <li key={item} className="text-small text-muted">
                     <T>{item}</T>
@@ -231,9 +230,9 @@ export default function AtelierPage() {
           lead="Nejsou to hodnoty na zeď. Je to seznam, podle kterého se v ateliéru řeší spory o to, jak daleko zajít."
         />
 
-        <Stagger as="ol" className="mt-s8 grid gap-s7 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger as="ol" className="mt-s8 gap-s7 grid sm:grid-cols-2 lg:grid-cols-3">
           {values.map((value, index) => (
-            <StaggerItem as="li" key={value.title} className="border-rule border-t pt-s4">
+            <li key={value.title} className="border-rule pt-s4 border-t">
               <p className="label-meta text-accent">{String(index + 1).padStart(2, '0')}</p>
               <h3 className="heading-3 mt-s2 max-w-[18ch]">
                 <T>{value.title}</T>
@@ -241,7 +240,7 @@ export default function AtelierPage() {
               <p className="text-small text-muted mt-s3 max-w-[38ch]">
                 <T>{value.text}</T>
               </p>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -261,7 +260,7 @@ export default function AtelierPage() {
                 stejně jako referenční listy k jednotlivým akcím.
               </T>
             </p>
-            <div className="mt-s6 flex flex-wrap items-center gap-s5">
+            <div className="mt-s6 gap-s5 flex flex-wrap items-center">
               <ButtonLink href="/kontakt" withArrow>
                 Vyžádat doklady
               </ButtonLink>

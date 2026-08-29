@@ -127,7 +127,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        'label-meta inline-flex items-center rounded-[2px] border px-s2 py-[3px] leading-none',
+        'label-meta px-s2 inline-flex items-center rounded-[2px] border py-[3px] leading-none',
         tones[tone],
         className,
       )}
@@ -143,17 +143,9 @@ export function Tag({
  * Popisové pole — monospace štítek v levém sloupci mřížky.
  * Nese číslo sekce a její jednoslovné pojmenování, jako na archivní desce.
  */
-export function Legend({
-  n,
-  label,
-  className,
-}: {
-  n?: string;
-  label: string;
-  className?: string;
-}) {
+export function Legend({ n, label, className }: { n?: string; label: string; className?: string }) {
   return (
-    <div className={cn('label-meta flex items-baseline gap-s2 lg:block', className)}>
+    <div className={cn('label-meta gap-s2 flex items-baseline lg:block', className)}>
       {n && <span className="text-accent">{n}</span>}
       <span className="lg:mt-s1 lg:block">{label}</span>
     </div>
@@ -216,7 +208,7 @@ export function PlateCaption({
   className?: string;
 }) {
   return (
-    <figcaption className={cn('plate-caption flex gap-s3', className)}>
+    <figcaption className={cn('plate-caption gap-s3 flex', className)}>
       {code && <span className="text-accent shrink-0">{code}</span>}
       <span>{children}</span>
     </figcaption>
@@ -238,7 +230,7 @@ export function DataList({
       {items.map((item) => (
         <div
           key={item.label}
-          className="border-rule grid gap-x-s4 gap-y-s1 border-b py-s3 sm:grid-cols-[13rem_1fr]"
+          className="border-rule gap-x-s4 gap-y-s1 py-s3 grid border-b sm:grid-cols-[13rem_1fr]"
         >
           <dt className="label-meta pt-[3px]">{item.label}</dt>
           <dd className="text-small text-ink">
@@ -263,7 +255,7 @@ export function Note({
 }) {
   return (
     <aside
-      className={cn('border-accent bg-accent-soft/45 border-l-2 px-s4 py-s4 sm:px-s5', className)}
+      className={cn('border-accent bg-accent-soft/45 px-s4 py-s4 sm:px-s5 border-l-2', className)}
     >
       <p className="label-meta text-accent">{title}</p>
       <div className="text-small text-ink mt-s2">{children}</div>

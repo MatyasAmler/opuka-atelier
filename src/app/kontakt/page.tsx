@@ -18,7 +18,10 @@ export const metadata = pageMeta({
 
 const invoicing = [
   { label: 'Obchodní firma', value: site.legalName },
-  { label: 'Sídlo', value: `${site.workshops[0].street}, ${site.workshops[0].zip} ${site.workshops[0].city}` },
+  {
+    label: 'Sídlo',
+    value: `${site.workshops[0].street}, ${site.workshops[0].zip} ${site.workshops[0].city}`,
+  },
   { label: 'IČO', value: site.ico },
   { label: 'DIČ', value: site.dic },
   { label: 'Datová schránka', value: site.dataBox },
@@ -46,27 +49,27 @@ export default function ContactPage() {
             <h1 className="heading-1 max-w-[16ch]">Napište nám o objektu, který řešíte</h1>
             <p className="lead mt-s5 max-w-[48ch]">
               <T>
-                Formulář je delší, než bývá zvykem. Je to schválně — tři otázky uprostřed nám
-                ušetří první schůzku a vám dají odpověď rychleji.
+                Formulář je delší, než bývá zvykem. Je to schválně — tři otázky uprostřed nám ušetří
+                první schůzku a vám dají odpověď rychleji.
               </T>
             </p>
           </div>
-          <div className="col-aside label-meta mt-s5 flex flex-col gap-s3 lg:mt-0 lg:pb-s2">
+          <div className="col-aside label-meta mt-s5 gap-s3 lg:pb-s2 flex flex-col lg:mt-0">
             <a
               href={`tel:${site.contact.phoneHref}`}
-              className="link-rule text-ink flex items-center gap-s2"
+              className="link-rule text-ink gap-s2 flex items-center"
             >
               <Icon name="telefon" className="size-4" />
               {site.contact.phone}
             </a>
             <a
               href={`mailto:${site.contact.inquiryEmail}`}
-              className="link-rule text-ink flex items-center gap-s2"
+              className="link-rule text-ink gap-s2 flex items-center"
             >
               <Icon name="obalka" className="size-4" />
               {site.contact.inquiryEmail}
             </a>
-            <span className="flex items-center gap-s2">
+            <span className="gap-s2 flex items-center">
               <Icon name="hodiny" className="size-4" />
               Odpověď do 2 pracovních dnů
             </span>
@@ -97,7 +100,7 @@ export default function ContactPage() {
             if (!person) return null;
 
             return (
-              <li key={route.agenda} className="border-rule border-b py-s5 pr-s5">
+              <li key={route.agenda} className="border-rule py-s5 pr-s5 border-b">
                 <h3 className="heading-3">{route.agenda}</h3>
                 <p className="text-small text-muted mt-s2 max-w-[36ch]">
                   <T>{route.note}</T>
@@ -106,18 +109,21 @@ export default function ContactPage() {
                   <Link href="/lide" className="link-rule text-ink">
                     {person.name}
                   </Link>
-                  <span className="text-faint mt-s1 block normal-case tracking-normal">
+                  <span className="text-faint mt-s1 block tracking-normal normal-case">
                     {person.role}
                   </span>
                 </p>
-                <p className="label-meta mt-s2 flex flex-col gap-s1">
+                <p className="label-meta mt-s2 gap-s1 flex flex-col">
                   {person.email && (
                     <a href={`mailto:${person.email}`} className="link-rule text-ink">
                       {person.email}
                     </a>
                   )}
                   {person.phone && (
-                    <a href={`tel:${person.phone.replace(/\s/g, '')}`} className="link-rule text-ink">
+                    <a
+                      href={`tel:${person.phone.replace(/\s/g, '')}`}
+                      className="link-rule text-ink"
+                    >
                       {person.phone}
                     </a>
                   )}
@@ -137,10 +143,10 @@ export default function ContactPage() {
           title="Dvě dílny. Návštěvu si předem domluvte — bývá plno."
         />
 
-        <div className="mt-s8 grid gap-s8 lg:grid-cols-2">
+        <div className="mt-s8 gap-s8 grid lg:grid-cols-2">
           {site.workshops.map((workshop) => (
             <Reveal key={workshop.id}>
-              <address className="border-rule border-t pt-s5 not-italic">
+              <address className="border-rule pt-s5 border-t not-italic">
                 <h3 className="heading-3">{workshop.name}</h3>
                 <p className="text-small text-ink mt-s3">
                   {workshop.street}
@@ -156,7 +162,7 @@ export default function ContactPage() {
                     href={`https://mapy.cz/zakladni?q=${encodeURIComponent(`${workshop.street}, ${workshop.city}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-rule label-meta text-ink inline-flex items-center gap-s2"
+                    className="link-rule label-meta text-ink gap-s2 inline-flex items-center"
                   >
                     <Icon name="mapa" className="size-4" />
                     Zobrazit na mapě
@@ -180,9 +186,9 @@ export default function ContactPage() {
             <DataList items={invoicing} className="mt-s6" />
             <p className="text-small text-muted mt-s5 max-w-[54ch]">
               <T>
-                Kopie licencí MK ČR, pojistné smlouvy, certifikátu ISO 9001 a referenční listy
-                k jednotlivým akcím posíláme obratem na vyžádání — obvykle do dvou hodin
-                v pracovní den.
+                Kopie licencí MK ČR, pojistné smlouvy, certifikátu ISO 9001 a referenční listy k
+                jednotlivým akcím posíláme obratem na vyžádání — obvykle do dvou hodin v pracovní
+                den.
               </T>
             </p>
           </div>

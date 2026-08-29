@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
 
 /**
- * Odpočet čísla při vstupu do výřezu. Číslo je v DOM od začátku ve své
- * cílové hodnotě pro čtečky obrazovky — animuje se jen vizuální vrstva.
+ * Odpočet čísla při vstupu do výřezu.
+ *
+ * Cílová hodnota je v DOM od začátku (pro čtečky i pro případ, že se skript
+ * nenačte); animuje se jen vizuální dvojník. Při `prefers-reduced-motion`
+ * se číslo rovnou nastaví.
  */
 export function CountUp({
   value,
@@ -17,33 +19,55 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
-  const reduced = useReducedMotion();
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduced) {
-      setShown(value);
-      return;
-    }
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min((now - start) / (duration * 1000), 1);
-      // easeOutCubic — rychlý nástup, klidný dojezd
-      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) frame = requestAnimationFrame(tick);
+    const run = () => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / (duration * 1000), 1);
+        // easeOutCubic — rychlý nástup, klidný dojezd
+        setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, reduced, value, duration]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        observer.disconnect();
+        setShown(0);
+        run();
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, duration]);
+
+  const label = value.toLocaleString('cs-CZ');
 
   return (
     <span ref={ref} className={className}>
-      <span aria-hidden="true">{shown.toLocaleString('cs-CZ')}</span>
-      <span className="sr-only">{value.toLocaleString('cs-CZ')}</span>
+      {shown === null ? (
+        label
+      ) : (
+        <>
+          <span aria-hidden="true">{shown.toLocaleString('cs-CZ')}</span>
+          <span className="sr-only">{label}</span>
+        </>
+      )}
     </span>
   );
 }

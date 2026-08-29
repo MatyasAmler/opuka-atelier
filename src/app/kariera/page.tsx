@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import atelierPrace from '@/assets/img/atelier-prace.jpg';
 
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Reveal, Stagger } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/ui/navigation';
 import {
   ButtonLink,
@@ -63,7 +63,7 @@ export default function CareersPage() {
             <p className="lead mt-s5 max-w-[52ch]">
               <T>
                 Tak to zkusíme popisem toho, jak to u nás vypadá. Mzdové rozpětí uvádíme rovnou —
-                „podle dohody" nikomu nepomůže. Nabídku dáváme písemně po první schůzce.
+                „podle dohody“ nikomu nepomůže. Nabídku dáváme písemně po první schůzce.
               </T>
             </p>
           </div>
@@ -82,8 +82,8 @@ export default function CareersPage() {
           />
           <PlateCaption>
             <T>
-              Zaučení trvá roky, ne měsíce. Za dvacet let prošlo dílnou jedenáct učňů, sedm z nich
-              v oboru zůstalo.
+              Zaučení trvá roky, ne měsíce. Za dvacet let prošlo dílnou jedenáct učňů, sedm z nich v
+              oboru zůstalo.
             </T>
           </PlateCaption>
         </Reveal>
@@ -101,7 +101,7 @@ export default function CareersPage() {
 
       <Stagger>
         {jobs.map((job, index) => (
-          <StaggerItem key={job.slug}>
+          <div key={job.slug}>
             <Section
               id={job.slug}
               className={`border-rule !py-s8 border-t ${index % 2 === 1 ? 'bg-surface grain' : ''}`}
@@ -121,7 +121,7 @@ export default function CareersPage() {
                     <T>{job.lead}</T>
                   </p>
 
-                  <ul className="mt-s5 flex flex-wrap gap-s2">
+                  <ul className="mt-s5 gap-s2 flex flex-wrap">
                     <li>
                       <Tag tone="accent">{job.salary}</Tag>
                     </li>
@@ -133,14 +133,14 @@ export default function CareersPage() {
                     </li>
                   </ul>
 
-                  <div className="mt-s7 grid gap-s7 sm:grid-cols-2">
+                  <div className="mt-s7 gap-s7 grid sm:grid-cols-2">
                     <JobList title="Jak vypadá den" items={job.day} accent />
                     <JobList title="Co potřebujeme" items={job.need} />
                     <JobList title="Co potěší" items={job.nice} />
                     <JobList title="Co nabízíme" items={job.offer} accent />
                   </div>
 
-                  <p className="border-rule text-small text-muted mt-s7 border-t pt-s4">
+                  <p className="border-rule text-small text-muted mt-s7 pt-s4 border-t">
                     <span className="label-meta text-ink">Kdo tě povede</span>
                     <span className="mt-s2 block">
                       <T>{job.mentor}</T>
@@ -155,7 +155,7 @@ export default function CareersPage() {
                 </div>
               </div>
             </Section>
-          </StaggerItem>
+          </div>
         ))}
       </Stagger>
 
@@ -187,7 +187,7 @@ export default function CareersPage() {
               text: 'Do tří pracovních dnů, s konkrétní částkou. Když to nevyjde, řekneme proč.',
             },
           ].map((step, index) => (
-            <li key={step.title} className="border-rule border-b py-s5 pr-s5">
+            <li key={step.title} className="border-rule py-s5 pr-s5 border-b">
               <p className="label-meta text-accent">{String(index + 1).padStart(2, '0')}</p>
               <h3 className="heading-3 mt-s2">{step.title}</h3>
               <p className="text-small text-muted mt-s2 max-w-[30ch]">
@@ -213,21 +213,13 @@ export default function CareersPage() {
   );
 }
 
-function JobList({
-  title,
-  items,
-  accent,
-}: {
-  title: string;
-  items: string[];
-  accent?: boolean;
-}) {
+function JobList({ title, items, accent }: { title: string; items: string[]; accent?: boolean }) {
   return (
     <div>
-      <h4 className="label-meta border-rule border-b pb-s2">{title}</h4>
-      <ul className="mt-s3 flex flex-col gap-s2">
+      <h4 className="label-meta border-rule pb-s2 border-b">{title}</h4>
+      <ul className="mt-s3 gap-s2 flex flex-col">
         {items.map((item) => (
-          <li key={item} className="text-small text-muted flex gap-s3">
+          <li key={item} className="text-small text-muted gap-s3 flex">
             <span
               aria-hidden="true"
               className={`mt-[0.72em] h-px w-3 shrink-0 ${accent ? 'bg-accent' : 'bg-rule-strong'}`}

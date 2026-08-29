@@ -1,24 +1,11 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 /**
- * Přechod mezi stránkami. `template.tsx` se při navigaci remountuje,
- * takže stačí vstupní animace — a při `prefers-reduced-motion` se vynechá úplně.
+ * Přechod mezi stránkami. `template.tsx` se při navigaci remountuje, takže
+ * stačí vstupní CSS animace — žádný stav ani JavaScript. Obsah je přitom
+ * viditelný od prvního bajtu HTML, protože animace startuje z `opacity: 0`
+ * jen jako klíčový snímek, ne jako výchozí styl prvku.
  */
 export default function Template({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-
-  if (reduced) return <>{children}</>;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-enter">{children}</div>;
 }

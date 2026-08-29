@@ -55,19 +55,20 @@ export function SiteFooter() {
                 licencí, laboratoří a doloženým postupem.
               </T>
             </p>
-            <p className="label-meta mt-s5">
-              {site.claim.toUpperCase()}
-            </p>
+            <p className="label-meta mt-s5">{site.claim.toUpperCase()}</p>
           </div>
 
-          <div className="col-span-full grid gap-s7 sm:grid-cols-3 lg:col-start-5 lg:col-end-13">
+          <div className="gap-s7 col-span-full grid sm:grid-cols-3 lg:col-start-5 lg:col-end-13">
             {columns.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
-                <h2 className="label-meta border-rule border-b pb-s2">{column.heading}</h2>
-                <ul className="mt-s3 flex flex-col gap-s2">
+                <h2 className="label-meta border-rule pb-s2 border-b">{column.heading}</h2>
+                <ul className="mt-s3 gap-s2 flex flex-col">
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="link-rule text-small text-muted hover:text-ink">
+                      <Link
+                        href={link.href}
+                        className="link-rule text-small text-muted hover:text-ink"
+                      >
                         {link.label}
                       </Link>
                     </li>
@@ -78,7 +79,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-rule mt-s9 grid gap-s6 border-t pt-s6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-rule mt-s9 gap-s6 pt-s6 grid border-t sm:grid-cols-2 lg:grid-cols-4">
           {site.workshops.map((workshop) => (
             <address key={workshop.id} className="text-small text-muted not-italic">
               <span className="label-meta text-ink block">{workshop.name}</span>
@@ -87,7 +88,7 @@ export function SiteFooter() {
                 <br />
                 {workshop.zip} {workshop.city}
               </span>
-              <span className="text-faint mt-s2 block text-micro">{workshop.hours}</span>
+              <span className="text-faint mt-s2 text-micro block">{workshop.hours}</span>
             </address>
           ))}
 
@@ -95,16 +96,16 @@ export function SiteFooter() {
             <span className="label-meta text-ink block">Kontakt</span>
             <a
               href={`tel:${site.contact.phoneHref}`}
-              className="link-rule mt-s2 block hover:text-ink"
+              className="link-rule mt-s2 hover:text-ink block"
             >
               {site.contact.phone}
             </a>
-            <a href={`mailto:${site.contact.email}`} className="link-rule block hover:text-ink">
+            <a href={`mailto:${site.contact.email}`} className="link-rule hover:text-ink block">
               {site.contact.email}
             </a>
             <a
               href={`mailto:${site.contact.inquiryEmail}`}
-              className="link-rule block hover:text-ink"
+              className="link-rule hover:text-ink block"
             >
               {site.contact.inquiryEmail}
             </a>
@@ -118,7 +119,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-rule mt-s6 flex flex-col gap-s3 border-t pt-s5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-rule mt-s6 gap-s3 pt-s5 flex flex-col border-t sm:flex-row sm:items-center sm:justify-between">
           <p className="label-meta">
             © {new Date().getFullYear()} {site.legalName}
           </p>

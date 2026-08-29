@@ -5,7 +5,7 @@ import heroPortal from '@/assets/img/hero-portal.jpg';
 import atelierDilna from '@/assets/img/atelier-dilna.jpg';
 
 import { CountUp } from '@/components/motion/CountUp';
-import { DrawRule, Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { DrawRule, Reveal, Stagger } from '@/components/motion/Reveal';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import {
   ButtonLink,
@@ -55,7 +55,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid-sheet mt-s7 items-start lg:mt-s8">
+        <div className="grid-sheet mt-s7 lg:mt-s8 items-start">
           <div className="col-legend lg:pt-s2">
             <DrawRule className="border-accent mb-s4 hidden border-t lg:block" />
             <p className="label-meta">Restaurování je řemeslo s laboratoří</p>
@@ -70,7 +70,7 @@ export default function HomePage() {
               </T>
             </p>
 
-            <div className="mt-s6 flex flex-wrap items-center gap-s4">
+            <div className="mt-s6 gap-s4 flex flex-wrap items-center">
               <ButtonLink href="/kontakt" size="lg" withArrow>
                 Nezávazná poptávka
               </ButtonLink>
@@ -107,7 +107,7 @@ export default function HomePage() {
             <div className="col-legend">
               <p className="label-meta text-accent">AK-198</p>
             </div>
-            <PlateCaption className="col-main-wide border-t-0 pt-0 lg:border-t lg:pt-s2">
+            <PlateCaption className="col-main-wide lg:pt-s2 border-t-0 pt-0 lg:border-t">
               <T>
                 Severní portál kostela sv. Jakuba, Kutná Hora. Stav po odkryvu polychromie z roku
                 1497 — pod třemi vrstvami přemaleb z 19. a 20. století. Foto: archiv ateliéru, 2024.
@@ -124,14 +124,14 @@ export default function HomePage() {
         </h2>
         <Stagger as="ul" className="border-rule grid grid-cols-2 gap-px border-t lg:grid-cols-4">
           {site.stats.map((stat) => (
-            <StaggerItem as="li" key={stat.label} className="pt-s5">
+            <li key={stat.label} className="pt-s5">
               <p className="heading-1 text-accent tabular-nums">
                 <CountUp value={stat.value} />
                 {stat.suffix}
               </p>
               <p className="text-small text-ink mt-s2 max-w-[18ch]">{stat.label}</p>
               <p className="label-meta mt-s1">{stat.note}</p>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -144,19 +144,19 @@ export default function HomePage() {
             <h2 id="manifest" className="heading-1 max-w-[18ch]">
               <T>Zasahujeme tak málo, jak to jde. A tak přesně, jak to jde.</T>
             </h2>
-            <div className="text-muted mt-s6 flex max-w-[54ch] flex-col gap-s4">
+            <div className="text-muted mt-s6 gap-s4 flex max-w-[54ch] flex-col">
               <p>
                 <T>
                   Každé odstranění původní hmoty je nevratné. Proto je naší výchozí volbou
-                  konzervace, ne rekonstrukce — a když už doplňujeme, děláme to tak, aby to bylo
-                  z dvou metrů poznat a v dokumentaci zaměřeno.
+                  konzervace, ne rekonstrukce — a když už doplňujeme, děláme to tak, aby to bylo z
+                  dvou metrů poznat a v dokumentaci zaměřeno.
                 </T>
               </p>
               <p>
                 <T>
                   Nejsme stavební firma, která umí i památky. Jsme ateliér s devíti licencemi
-                  Ministerstva kultury a vlastní laboratoří, kde si rozbor malty uděláme do pěti
-                  dnů — a podle výsledku pak namícháme tu naši.
+                  Ministerstva kultury a vlastní laboratoří, kde si rozbor malty uděláme do pěti dnů
+                  — a podle výsledku pak namícháme tu naši.
                 </T>
               </p>
             </div>
@@ -167,7 +167,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <figure className="col-span-full mt-s6 lg:col-start-10 lg:col-end-13 lg:mt-0">
+          <figure className="mt-s6 col-span-full lg:col-start-10 lg:col-end-13 lg:mt-0">
             <Image
               src={atelierDilna}
               alt="Ruce kameníka vedou dláto po hraně kamenného bloku"
@@ -203,11 +203,11 @@ export default function HomePage() {
           </Reveal>
         )}
 
-        <Stagger className="mt-s8 grid gap-s7 sm:grid-cols-2">
+        <Stagger className="mt-s8 gap-s7 grid sm:grid-cols-2">
           {rest.map((project) => (
-            <StaggerItem key={project.slug}>
+            <div key={project.slug}>
               <ProjectCard project={project} />
-            </StaggerItem>
+            </div>
           ))}
         </Stagger>
       </Section>
@@ -223,12 +223,11 @@ export default function HomePage() {
 
         <Stagger as="ul" className="mt-s8">
           {audiences.map((audience, index) => (
-            <StaggerItem
-              as="li"
+            <li
               key={audience.id}
               className="border-rule hover:border-rule-strong group border-t transition-colors duration-[--d-base] last:border-b"
             >
-              <Link href={audience.href} className="grid-sheet items-start py-s6">
+              <Link href={audience.href} className="grid-sheet py-s6 items-start">
                 <p className="label-meta col-legend text-accent lg:pt-s2">
                   {String(index + 1).padStart(2, '0')}
                 </p>
@@ -243,13 +242,13 @@ export default function HomePage() {
                 <p className="text-small text-muted col-span-full max-w-[46ch] lg:col-start-9 lg:col-end-12">
                   <T>{audience.body}</T>
                 </p>
-                <span className="label-meta col-span-full flex items-center gap-s2 lg:col-start-12 lg:col-end-13 lg:justify-end lg:pt-s2">
+                <span className="label-meta gap-s2 lg:pt-s2 col-span-full flex items-center lg:col-start-12 lg:col-end-13 lg:justify-end">
                   <span className="text-ink group-hover:text-accent transition-colors">
                     {audience.cta}
                   </span>
                 </span>
               </Link>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -271,7 +270,7 @@ export default function HomePage() {
 
         <Stagger as="ol" className="mt-s8 grid gap-px sm:grid-cols-2 lg:grid-cols-4">
           {phases.slice(0, 4).map((phase) => (
-            <StaggerItem as="li" key={phase.n} className="border-rule border-t pt-s4">
+            <li key={phase.n} className="border-rule pt-s4 border-t">
               <p className="label-meta text-accent">{phase.n}</p>
               <h3 className="heading-3 mt-s2">
                 <T>{phase.title}</T>
@@ -280,7 +279,7 @@ export default function HomePage() {
               <p className="text-small text-muted mt-s3 max-w-[34ch]">
                 <T>{phase.lead}</T>
               </p>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -299,11 +298,11 @@ export default function HomePage() {
           }
         />
 
-        <Stagger as="ul" className="mt-s8 grid gap-s7 lg:grid-cols-2">
+        <Stagger as="ul" className="mt-s8 gap-s7 grid lg:grid-cols-2">
           {latest.map((article) => (
-            <StaggerItem as="li" key={article.slug} className="group">
-              <Link href={`/zurnal/${article.slug}`} className="flex flex-col gap-s3">
-                <div className="border-rule flex items-center gap-s3 border-b pb-s2">
+            <li key={article.slug} className="group">
+              <Link href={`/zurnal/${article.slug}`} className="gap-s3 flex flex-col">
+                <div className="border-rule gap-s3 pb-s2 flex items-center border-b">
                   <Tag tone="accent">{article.category}</Tag>
                   <span className="label-meta">
                     {formatDate(article.published)} · {article.readingMinutes} min
@@ -316,7 +315,7 @@ export default function HomePage() {
                   <T>{article.perex}</T>
                 </p>
               </Link>
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
       </Section>
@@ -335,14 +334,11 @@ export default function HomePage() {
                 dnů a nabídku posíláme písemně, ne po telefonu.
               </T>
             </p>
-            <div className="mt-s6 flex flex-wrap items-center gap-s5">
+            <div className="mt-s6 gap-s5 flex flex-wrap items-center">
               <ButtonLink href="/kontakt" size="lg" withArrow>
                 Nezávazná poptávka
               </ButtonLink>
-              <a
-                href={`tel:${site.contact.phoneHref}`}
-                className="link-rule text-ink text-small"
-              >
+              <a href={`tel:${site.contact.phoneHref}`} className="link-rule text-ink text-small">
                 {site.contact.phone}
               </a>
             </div>

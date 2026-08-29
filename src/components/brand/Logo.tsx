@@ -7,8 +7,12 @@ import { cn } from '@/lib/utils';
  * z geometrických primitiv, ne vysazený text. Nezávisí tedy na načtení
  * webfontu a v logu nikdy nenastane přeblesk náhradním písmem.
  *
- * Litera „O" je rozdělená vodorovnou linkou: řez kamenným blokem
- * s vrstevní spárou. Odtud jde celý zbytek vizuálního jazyka.
+ * Litera „O" je přerušená v ose ve dvou místech: ložná spára mezi dvěma
+ * kamennými kvádry. Značka pak tutéž myšlenku opakuje jako blok
+ * s odsekaným rohem a vrstvami usazeniny.
+ *
+ * Rozestupy jsou optické, ne metrické — „A" a „K" mají užší postranní
+ * pásmo než dříky, protože je diagonály opticky rozšiřují.
  */
 
 type LogoProps = {
@@ -19,12 +23,14 @@ type LogoProps = {
 };
 
 const STROKE = 13;
+const WORDMARK_W = 496;
+const MARK_OFFSET = 152;
 
 export function Logo({ className, variant = 'full', title = 'OPUKA' }: LogoProps) {
   if (variant === 'mark') return <LogoMark className={className} title={title} />;
 
   const withMark = variant === 'full';
-  const width = withMark ? 664 : 508;
+  const width = withMark ? MARK_OFFSET + WORDMARK_W : WORDMARK_W;
 
   return (
     <svg
@@ -36,33 +42,33 @@ export function Logo({ className, variant = 'full', title = 'OPUKA' }: LogoProps
       xmlns="http://www.w3.org/2000/svg"
     >
       {withMark && (
-        <g transform="translate(0 8) scale(1.625)">
+        <g transform="translate(0 10) scale(1.5625)">
           <MarkShapes />
         </g>
       )}
       <g
-        transform={withMark ? 'translate(156 0)' : undefined}
+        transform={withMark ? `translate(${MARK_OFFSET} 0)` : undefined}
         stroke="currentColor"
         strokeWidth={STROKE}
         strokeLinecap="butt"
       >
-        {/* O — kamenný blok s vrstevní spárou */}
-        <rect x="13" y="16.5" width="83" height="87" rx="41.5" />
-        <path d="M6.5 60H102.5" strokeWidth="11" />
+        {/* O — kruh přerušený ložnou spárou v ose */}
+        <path d="M13.16 56.12a44.5 44.5 0 0 1 88.67 0" />
+        <path d="M13.16 63.88a44.5 44.5 0 0 0 88.67 0" />
         {/* P */}
-        <path d="M126.5 10V110" />
-        <path d="M126.5 10H165a26 26 0 0 1 0 52h-38.5" />
+        <path d="M131 10v100" />
+        <path d="M131 10h38a26 26 0 0 1 0 52h-38" />
         {/* U */}
-        <path d="M215.5 10v68" />
-        <path d="M285.5 10v68" />
-        <path d="M215.5 78a35 32 0 0 0 70 0" />
+        <path d="M224 10v68" />
+        <path d="M294 10v68" />
+        <path d="M224 78a35 32 0 0 0 70 0" />
         {/* K */}
-        <path d="M316.5 10V110" />
-        <path d="M316.5 62 378 10" />
-        <path d="M316.5 62 382 110" />
+        <path d="M323 10v100" />
+        <path d="m323 62 61-52" />
+        <path d="m323 62 65 48" />
         {/* A */}
-        <path d="M412 110 452 10l40 100" />
-        <path d="M427 72h50" strokeWidth="11" />
+        <path d="m401 110 40-100 40 100" />
+        <path d="M416 72h50" strokeWidth="11" />
       </g>
     </svg>
   );
@@ -73,13 +79,13 @@ function MarkShapes() {
     <g>
       {/* Blok s odsekaným horním rohem */}
       <path
-        d="M4 4h44l12 12v44H4V4Z"
+        d="M4 4h40l16 16v40H4V4Z"
         stroke="currentColor"
         strokeWidth="6"
         strokeLinejoin="miter"
       />
       {/* Vrstvy usazeniny */}
-      <path d="M4 26h56M4 42h56" stroke="currentColor" strokeWidth="4" opacity="0.55" />
+      <path d="M4 28h56M4 44h56" stroke="currentColor" strokeWidth="4" opacity="0.5" />
     </g>
   );
 }

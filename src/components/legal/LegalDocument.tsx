@@ -23,7 +23,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
               <T>{doc.perex}</T>
             </p>
           </div>
-          <p className="col-aside label-meta mt-s4 lg:mt-0 lg:pb-s2">
+          <p className="col-aside label-meta mt-s4 lg:pb-s2 lg:mt-0">
             Aktualizováno
             <time dateTime={doc.updated} className="text-ink mt-s1 block">
               {formatDate(doc.updated)}
@@ -36,9 +36,9 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
         <div className="grid-sheet items-start">
           <nav
             aria-label="Právní dokumenty"
-            className="col-legend border-rule border-t pt-s4 lg:sticky lg:top-32"
+            className="col-legend border-rule pt-s4 border-t lg:sticky lg:top-32"
           >
-            <ul className="flex flex-col gap-s2">
+            <ul className="gap-s2 flex flex-col">
               {legalDocs.map((item) => (
                 <li key={item.slug}>
                   <Link
@@ -56,7 +56,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
             </ul>
           </nav>
 
-          <div className="col-main prose-opuka border-rule border-t pt-s4">
+          <div className="col-main prose-opuka border-rule pt-s4 border-t">
             {doc.body.map((block, index) => (
               <LegalBlock key={index} block={block} />
             ))}

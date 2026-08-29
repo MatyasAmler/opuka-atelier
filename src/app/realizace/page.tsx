@@ -80,7 +80,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
               </T>
             </p>
           </div>
-          <p className="col-aside text-micro text-faint mt-s4 font-[family-name:--font-plex-mono] lg:mt-0 lg:pb-s2">
+          <p className="col-aside text-micro text-faint mt-s4 lg:pb-s2 font-[family-name:--font-plex-mono] lg:mt-0">
             Stránka je připravená k tisku. Referenční list vytisknete přímo z detailu akce.
           </p>
         </div>
@@ -90,15 +90,15 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
         <ProjectFilters value={filter} resultCount={filtered.length} isActive={active} />
 
         {page.items.length === 0 ? (
-          <div className="border-rule mt-s8 border-b py-s10 text-center">
+          <div className="border-rule mt-s8 py-s10 border-b text-center">
             <p className="label-meta text-accent">Prázdný výsledek</p>
-            <h2 className="heading-2 mx-auto mt-s3 max-w-[20ch]">
+            <h2 className="heading-2 mt-s3 mx-auto max-w-[20ch]">
               <T>{t.filters.emptyTitle}</T>
             </h2>
-            <p className="text-muted mx-auto mt-s4 max-w-[46ch]">
+            <p className="text-muted mt-s4 mx-auto max-w-[46ch]">
               <T>{t.filters.emptyBody}</T>
             </p>
-            <div className="mt-s6 flex flex-wrap items-center justify-center gap-s4">
+            <div className="mt-s6 gap-s4 flex flex-wrap items-center justify-center">
               <ButtonLink href="/realizace" variant="outline">
                 Zrušit filtr
               </ButtonLink>
@@ -108,7 +108,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
             </div>
           </div>
         ) : (
-          <ul className="mt-s8 grid gap-s8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-s8 gap-s8 grid sm:grid-cols-2 lg:grid-cols-3">
             {page.items.map((project, index) => (
               <li key={project.slug}>
                 <ProjectCard project={project} priority={index < 3} />
@@ -119,7 +119,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 
         <Pagination page={page} basePath="/realizace" query={query} className="mt-s9" />
 
-        <div className="border-rule mt-s10 border-t pt-s6">
+        <div className="border-rule mt-s10 pt-s6 border-t">
           <div className="grid-sheet items-start">
             <Legend label="Nenašli jste svůj typ objektu?" className="col-legend" />
             <p className="col-main text-small text-muted max-w-[54ch]">

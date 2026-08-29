@@ -42,13 +42,13 @@ export function ProjectCard({
             size === 'wide' ? 'aspect-[16/10]' : 'aspect-[4/3]',
           )}
         />
-        <span className="label-meta bg-ground/90 text-accent absolute left-0 top-0 px-s2 py-s1 backdrop-blur-sm">
+        <span className="label-meta bg-ground/90 text-accent px-s2 py-s1 absolute top-0 left-0 backdrop-blur-sm">
           {project.code}
         </span>
       </div>
 
-      <div className="border-rule group-hover:border-rule-strong mt-s3 flex flex-1 flex-col border-t pt-s3 transition-colors duration-[--d-base]">
-        <p className="label-meta flex flex-wrap items-center gap-x-s3 gap-y-s1">
+      <div className="border-rule group-hover:border-rule-strong mt-s3 pt-s3 flex flex-1 flex-col border-t transition-colors duration-[--d-base]">
+        <p className="label-meta gap-x-s3 gap-y-s1 flex flex-wrap items-center">
           <span>{project.year}</span>
           <span aria-hidden="true" className="text-rule-strong">
             ·
@@ -63,7 +63,7 @@ export function ProjectCard({
         <h3 className={cn('mt-s2', size === 'wide' ? 'heading-2' : 'heading-3')}>
           <Link
             href={`/realizace/${project.slug}`}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:text-accent transition-colors duration-[--d-base]"
+            className="group-hover:text-accent transition-colors duration-[--d-base] after:absolute after:inset-0 after:content-['']"
           >
             <T>{project.title}</T>
           </Link>
@@ -79,13 +79,13 @@ export function ProjectCard({
           </p>
         )}
 
-        <dl className="text-micro text-faint mt-s4 flex flex-wrap gap-x-s4 gap-y-s1 font-[family-name:--font-plex-mono]">
-          <div className="flex gap-s2">
+        <dl className="text-micro text-faint mt-s4 gap-x-s4 gap-y-s1 flex flex-wrap font-[family-name:--font-plex-mono]">
+          <div className="gap-s2 flex">
             <dt className="sr-only">Investor</dt>
             <dd>{project.client}</dd>
           </div>
           {scope && (
-            <div className="flex gap-s2">
+            <div className="gap-s2 flex">
               <dt className="sr-only">Rozsah</dt>
               <dd>
                 <T>{scope}</T>
@@ -94,7 +94,7 @@ export function ProjectCard({
           )}
         </dl>
 
-        <ul className="mt-s3 flex flex-wrap gap-s2">
+        <ul className="mt-s3 gap-s2 flex flex-wrap">
           {project.technologies.map((tech) => (
             <li key={tech}>
               <Tag>{TECHNOLOGIES[tech]}</Tag>
@@ -103,23 +103,5 @@ export function ProjectCard({
         </ul>
       </div>
     </article>
-  );
-}
-
-/** Skeleton pro stav načítání seznamu. */
-export function ProjectCardSkeleton() {
-  return (
-    <div className="flex flex-col" aria-hidden="true">
-      <div className="skeleton aspect-[4/3] w-full" />
-      <div className="border-rule mt-s3 border-t pt-s3">
-        <div className="skeleton h-3 w-2/5" />
-        <div className="skeleton mt-s3 h-6 w-4/5" />
-        <div className="skeleton mt-s2 h-4 w-3/5" />
-        <div className="mt-s4 flex gap-s2">
-          <div className="skeleton h-5 w-24" />
-          <div className="skeleton h-5 w-20" />
-        </div>
-      </div>
-    </div>
   );
 }

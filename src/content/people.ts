@@ -33,7 +33,11 @@ export const people: Person[] = [
       'Sochařská výzdoba, barokní sousoší, gotické portály. Odpovědný restaurátor u 87 akcí, z toho 24 na národních kulturních památkách.',
     personal:
       'Vyučil se kameníkem v Hořicích, teprve pak šel na AVU. Tvrdí, že v opačném pořadí to nefunguje.',
-    projects: ['morovy-sloup-policka', 'kostel-svateho-jakuba-kutna-hora', 'zamek-zleby-balustrada'],
+    projects: [
+      'morovy-sloup-policka',
+      'kostel-svateho-jakuba-kutna-hora',
+      'zamek-zleby-balustrada',
+    ],
     email: 'sirotek@opuka.cz',
     phone: '+420 602 118 774',
   },
@@ -75,7 +79,8 @@ export const people: Person[] = [
     since: 2013,
     focus:
       'Štuková modelace, tažení profilů, formy a odlitky. Pražská dílna v Holešovicích, čtyři štukatéři.',
-    personal: 'Před ateliérem dělal deset let jevištní výpravu. Říká, že rozdíl je hlavně v tom, že štuk musí vydržet.',
+    personal:
+      'Před ateliérem dělal deset let jevištní výpravu. Říká, že rozdíl je hlavně v tom, že štuk musí vydržet.',
     projects: ['kaple-svate-anny-sedlec', 'klaster-broumov-ambit'],
     email: 'rehak@opuka.cz',
   },
@@ -88,7 +93,8 @@ export const people: Person[] = [
     since: 2016,
     focus:
       'Polychromie na kameni a dřevě, zlacení, konzervace nálezových situací. Odkryv v Kutné Hoře vedla od první sondy.',
-    personal: 'Devět měsíců pracovala na jednom metru čtverečním portálu. Považuje to za dobře strávený rok.',
+    personal:
+      'Devět měsíců pracovala na jednom metru čtverečním portálu. Považuje to za dobře strávený rok.',
     projects: ['kostel-svateho-jakuba-kutna-hora', 'klaster-broumov-ambit'],
   },
   {
@@ -99,7 +105,8 @@ export const people: Person[] = [
     licence: 'lic. MK ČR 10241/2020 — kamenné památky',
     since: 2014,
     focus: 'Konzervace zdiva, spárování, hradní architektura. Vede sezónní práce na Lipnici.',
-    personal: 'Během sezóny bydlí v maringotce pod hradem. Tvrdí, že jinak by nepoznal, jak zeď reaguje na počasí.',
+    personal:
+      'Během sezóny bydlí v maringotce pod hradem. Tvrdí, že jinak by nepoznal, jak zeď reaguje na počasí.',
     projects: ['hrad-lipnice-obvodove-zdivo', 'vodarenska-vez-kolin'],
   },
   {
@@ -109,7 +116,8 @@ export const people: Person[] = [
     group: 'dilna',
     since: 2008,
     focus: 'Ruční opracování, repliky architektonických článků, historické úpravy povrchu.',
-    personal: 'V ateliéru nejdéle ze všech kromě zakladatele. Zaučil jedenáct učňů, sedm z nich v oboru zůstalo.',
+    personal:
+      'V ateliéru nejdéle ze všech kromě zakladatele. Zaučil jedenáct učňů, sedm z nich v oboru zůstalo.',
     projects: ['zamek-zleby-balustrada', 'vlassky-dvur-arkyr'],
   },
   {

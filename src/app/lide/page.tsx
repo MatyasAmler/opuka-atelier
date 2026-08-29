@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Reveal, Stagger } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/ui/navigation';
 import { ButtonLink, Legend, Section, T, Tag } from '@/components/ui/primitives';
 import { PERSON_GROUPS, people } from '@/content/people';
@@ -38,9 +38,9 @@ export default function PeoplePage() {
             </h1>
             <p className="lead mt-s5 max-w-[52ch]">
               <T>
-                Licence Ministerstva kultury je vázaná na fyzickou osobu, ne na firmu. V nabídce
-                si proto vždy ověřte jméno a číslo odpovědného restaurátora — u nás je najdete
-                rovnou tady, i s tím, na čem konkrétně dělal.
+                Licence Ministerstva kultury je vázaná na fyzickou osobu, ne na firmu. V nabídce si
+                proto vždy ověřte jméno a číslo odpovědného restaurátora — u nás je najdete rovnou
+                tady, i s tím, na čem konkrétně dělal.
               </T>
             </p>
           </div>
@@ -59,17 +59,17 @@ export default function PeoplePage() {
           >
             <h2
               id={`skupina-${group}`}
-              className="label-meta border-rule flex items-baseline gap-s3 border-b pb-s3"
+              className="label-meta border-rule gap-s3 pb-s3 flex items-baseline border-b"
             >
               <span className="text-accent">{String(groupIndex + 1).padStart(2, '0')}</span>
               {PERSON_GROUPS[group]}
             </h2>
 
-            <Stagger as="ul" className="mt-s7 flex flex-col gap-s8">
+            <Stagger as="ul" className="mt-s7 gap-s8 flex flex-col">
               {members.map((person) => (
-                <StaggerItem as="li" key={person.slug}>
+                <li key={person.slug}>
                   <PersonRow person={person} />
-                </StaggerItem>
+                </li>
               ))}
             </Stagger>
           </Section>
@@ -77,16 +77,18 @@ export default function PeoplePage() {
       })}
 
       <Section>
-        <Reveal className="border-rule grid-sheet items-end border-t pt-s7">
+        <Reveal className="border-rule grid-sheet pt-s7 items-end border-t">
           <Legend label="Chcete k nám?" className="col-legend lg:pb-s2" />
           <div className="col-main">
             <p className="heading-2 max-w-[24ch]">
-              <T>Průměrný věk kameníka v ateliéru je 47 let. To je nejvážnější problém, který máme.</T>
+              <T>
+                Průměrný věk kameníka v ateliéru je 47 let. To je nejvážnější problém, který máme.
+              </T>
             </p>
             <p className="text-muted mt-s4 max-w-[50ch]">
               <T>
                 Hledáme kameníka, štukatéra a bereme dva studenty na praxi ročně. Mzdové rozpětí
-                uvádíme rovnou v inzerátu, protože „podle dohody" nikomu nepomůže.
+                uvádíme rovnou v inzerátu, protože „podle dohody“ nikomu nepomůže.
               </T>
             </p>
             <div className="mt-s6">
@@ -143,7 +145,7 @@ function PersonRow({ person }: { person: Person }) {
         </p>
 
         {(person.email || person.phone) && (
-          <p className="label-meta mt-s4 flex flex-wrap gap-x-s5 gap-y-s1">
+          <p className="label-meta mt-s4 gap-x-s5 gap-y-s1 flex flex-wrap">
             {person.email && (
               <a href={`mailto:${person.email}`} className="link-rule text-ink">
                 {person.email}
@@ -158,15 +160,18 @@ function PersonRow({ person }: { person: Person }) {
         )}
       </div>
 
-      <div className="col-span-full mt-s4 lg:col-start-11 lg:col-end-13 lg:mt-0">
+      <div className="mt-s4 col-span-full lg:col-start-11 lg:col-end-13 lg:mt-0">
         <p className="label-meta">Dělal na</p>
-        <ul className="mt-s2 flex flex-col gap-s1">
+        <ul className="mt-s2 gap-s1 flex flex-col">
           {person.projects.map((slug) => {
             const project = getProject(slug);
             if (!project) return null;
             return (
               <li key={slug}>
-                <Link href={`/realizace/${slug}`} className="link-rule text-micro text-muted hover:text-ink">
+                <Link
+                  href={`/realizace/${slug}`}
+                  className="link-rule text-micro text-muted hover:text-ink"
+                >
                   {project.title}
                 </Link>
               </li>

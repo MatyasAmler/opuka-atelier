@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Reveal';
 import { Breadcrumbs, Pagination } from '@/components/ui/navigation';
 import { Legend, Section, T, Tag } from '@/components/ui/primitives';
 import { ARTICLES_PER_PAGE, sortedArticles } from '@/content/journal';
@@ -49,15 +49,15 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
             <h1 className="heading-1 max-w-[14ch]">Žurnál</h1>
             <p className="lead mt-s5 max-w-[50ch]">
               <T>
-                Texty, které píšeme místo toho, abychom pořád dokola odpovídali na tytéž dotazy
-                z poptávek. Bez marketingu, se jmény technologií a s čísly.
+                Texty, které píšeme místo toho, abychom pořád dokola odpovídali na tytéž dotazy z
+                poptávek. Bez marketingu, se jmény technologií a s čísly.
               </T>
             </p>
           </div>
         </div>
 
-        <nav aria-label="Rubriky" className="border-rule mt-s8 border-t pt-s4">
-          <ul className="flex flex-wrap gap-x-s5 gap-y-s2">
+        <nav aria-label="Rubriky" className="border-rule mt-s8 pt-s4 border-t">
+          <ul className="gap-x-s5 gap-y-s2 flex flex-wrap">
             <li>
               <Link
                 href="/zurnal"
@@ -92,13 +92,12 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
       <Section as="div" className="!pt-0">
         <Stagger as="ul" className="border-rule border-t">
           {page.items.map((article, index) => (
-            <StaggerItem
-              as="li"
+            <li
               key={article.slug}
               className="border-rule hover:border-rule-strong group border-b transition-colors duration-[--d-base]"
             >
               <ArticleRow article={article} priority={index === 0} />
-            </StaggerItem>
+            </li>
           ))}
         </Stagger>
 
@@ -115,7 +114,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
 
 function ArticleRow({ article, priority }: { article: Article; priority?: boolean }) {
   return (
-    <article className="grid-sheet relative items-start py-s6">
+    <article className="grid-sheet py-s6 relative items-start">
       <div className="col-legend">
         <p className="label-meta">
           <time dateTime={article.published}>{formatDate(article.published)}</time>
@@ -140,7 +139,7 @@ function ArticleRow({ article, priority }: { article: Article; priority?: boolea
         </p>
       </div>
 
-      <div className="col-span-full mt-s5 lg:col-start-9 lg:col-end-13 lg:mt-0">
+      <div className="mt-s5 col-span-full lg:col-start-9 lg:col-end-13 lg:mt-0">
         <Image
           src={article.image}
           alt={article.imageAlt}

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import procesVez from '@/assets/img/proces-vez.jpg';
 import matVrstvy from '@/assets/img/mat-vrstvy.jpg';
 
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Reveal, Stagger } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/ui/navigation';
 import {
   ButtonLink,
@@ -66,8 +66,8 @@ export default function CraftPage() {
           />
           <PlateCaption code="AK-201">
             <T>
-              Vodárenská věž v Kolíně, 2023. Lešení stojí až od páté fáze — první čtyři se dějí
-              v laboratoři, v archivu a u jednacího stolu.
+              Vodárenská věž v Kolíně, 2023. Lešení stojí až od páté fáze — první čtyři se dějí v
+              laboratoři, v archivu a u jednacího stolu.
             </T>
           </PlateCaption>
         </Reveal>
@@ -86,7 +86,7 @@ export default function CraftPage() {
 
       <Stagger as="ol">
         {phases.map((phase, index) => (
-          <StaggerItem as="li" key={phase.n}>
+          <li key={phase.n}>
             <Section className="border-rule !py-s8 border-t" aria-labelledby={`faze-${phase.n}`}>
               <div className="grid-sheet items-start">
                 <div className="col-legend lg:pt-s2">
@@ -101,7 +101,7 @@ export default function CraftPage() {
                   <p className="lead mt-s4 max-w-[46ch]">
                     <T>{phase.lead}</T>
                   </p>
-                  <div className="text-muted mt-s5 flex max-w-[58ch] flex-col gap-s4">
+                  <div className="text-muted mt-s5 gap-s4 flex max-w-[58ch] flex-col">
                     {phase.body.map((paragraph) => (
                       <p key={paragraph.slice(0, 40)}>
                         <T>{paragraph}</T>
@@ -109,12 +109,15 @@ export default function CraftPage() {
                     ))}
                   </div>
 
-                  <Note title={`Nejčastější chyba — ${phase.risk.title}`} className="mt-s6 max-w-[58ch]">
+                  <Note
+                    title={`Nejčastější chyba — ${phase.risk.title}`}
+                    className="mt-s6 max-w-[58ch]"
+                  >
                     <T>{phase.risk.text}</T>
                   </Note>
                 </div>
 
-                <div className="col-span-full mt-s5 lg:col-start-11 lg:col-end-13 lg:mt-0 lg:pt-s2">
+                <div className="mt-s5 lg:pt-s2 col-span-full lg:col-start-11 lg:col-end-13 lg:mt-0">
                   <p className="label-meta">Kdo za to odpovídá</p>
                   <p className="text-small text-ink mt-s1">
                     <T>{phase.who}</T>
@@ -122,7 +125,7 @@ export default function CraftPage() {
                 </div>
               </div>
             </Section>
-          </StaggerItem>
+          </li>
         ))}
       </Stagger>
 
@@ -145,22 +148,22 @@ export default function CraftPage() {
             </PlateCaption>
           </div>
 
-          <div className="col-span-full mt-s7 lg:col-start-7 lg:col-end-13 lg:mt-0">
+          <div className="mt-s7 col-span-full lg:col-start-7 lg:col-end-13 lg:mt-0">
             <h2 id="material" className="heading-2 max-w-[20ch]">
               <T>Proč vápno a proč skoro nikdy cement</T>
             </h2>
-            <div className="text-muted mt-s5 flex max-w-[52ch] flex-col gap-s4">
+            <div className="text-muted mt-s5 gap-s4 flex max-w-[52ch] flex-col">
               <p>
                 <T>
                   Historické zdivo nemá izolaci proti zemní vlhkosti. Voda do něj vzlíná a musí
-                  někudy odejít — a v původní konstrukci k tomu slouží spára. Vápenná malta je
-                  měkčí a propustnější než kámen, takže vlhkost odchází přednostně skrz ni.
+                  někudy odejít — a v původní konstrukci k tomu slouží spára. Vápenná malta je měkčí
+                  a propustnější než kámen, takže vlhkost odchází přednostně skrz ni.
                 </T>
               </p>
               <p>
                 <T>
-                  Cementová malta má difuzní odpor několikanásobně vyšší. Vlhkost jí neprojde
-                  a hledá si jinou cestu — a jediná zbývající vede skrz kámen. Sůl pak krystalizuje
+                  Cementová malta má difuzní odpor několikanásobně vyšší. Vlhkost jí neprojde a
+                  hledá si jinou cestu — a jediná zbývající vede skrz kámen. Sůl pak krystalizuje
                   těsně pod povrchem a odtrhává ho po vrstvách.
                 </T>
               </p>
@@ -194,9 +197,9 @@ export default function CraftPage() {
           lead="Odborný jazyk nemá být bariéra. Tady je osm pojmů, které v naší dokumentaci potkáte nejčastěji."
         />
 
-        <dl className="border-rule mt-s8 grid gap-x-s8 border-t sm:grid-cols-2">
+        <dl className="border-rule mt-s8 gap-x-s8 grid border-t sm:grid-cols-2">
           {glossary.map((item) => (
-            <div key={item.term} className="border-rule border-b py-s5">
+            <div key={item.term} className="border-rule py-s5 border-b">
               <dt className="heading-3">{item.term}</dt>
               <dd className="text-small text-muted mt-s2 max-w-[46ch]">
                 <T>{item.definition}</T>
@@ -207,7 +210,7 @@ export default function CraftPage() {
       </Section>
 
       <Section className="!pt-0">
-        <div className="border-rule grid-sheet items-end border-t pt-s7">
+        <div className="border-rule grid-sheet pt-s7 items-end border-t">
           <Legend label="Konzultace" className="col-legend lg:pb-s2" />
           <div className="col-main">
             <p className="heading-2 max-w-[24ch]">

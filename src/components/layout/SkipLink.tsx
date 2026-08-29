@@ -12,7 +12,7 @@ export function SkipLink() {
     <a
       href="#obsah"
       data-print="hide"
-      className="bg-accent text-accent-ink label-meta sr-only focus:not-sr-only focus:fixed focus:left-s4 focus:top-s4 focus:z-[60] focus:px-s4 focus:py-s3"
+      className="bg-accent text-accent-ink label-meta focus:left-s4 focus:top-s4 focus:px-s4 focus:py-s3 sr-only focus:not-sr-only focus:fixed focus:z-[60]"
     >
       {t.nav.skipToContent}
     </a>

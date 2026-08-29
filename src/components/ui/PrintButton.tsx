@@ -12,7 +12,7 @@ export function PrintButton({ label }: { label: string }) {
       type="button"
       onClick={() => window.print()}
       data-print="hide"
-      className="label-meta link-rule text-ink inline-flex items-center gap-s2"
+      className="label-meta link-rule text-ink gap-s2 inline-flex items-center"
     >
       <Icon name="dokument" className="size-4" />
       {label}

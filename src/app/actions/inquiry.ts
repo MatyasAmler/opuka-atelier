@@ -56,10 +56,10 @@ export async function submitInquiry(
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
 
   if (!webhook) {
-    console.warn(
-      '[poptávka] INQUIRY_WEBHOOK_URL není nastavená — poptávka se nikam neodeslala.',
-      { from: payload.email, objectType: payload.objectType },
-    );
+    console.warn('[poptávka] INQUIRY_WEBHOOK_URL není nastavená — poptávka se nikam neodeslala.', {
+      from: payload.email,
+      objectType: payload.objectType,
+    });
     return { ok: true };
   }
 

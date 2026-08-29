@@ -44,11 +44,7 @@ export const BUDGET_BANDS = [
 export const MIN_FILL_MS = 3_000;
 
 export const inquirySchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, 'Napište prosím své jméno.')
-    .max(120, 'Jméno je příliš dlouhé.'),
+  name: z.string().trim().min(2, 'Napište prosím své jméno.').max(120, 'Jméno je příliš dlouhé.'),
   email: z
     .string()
     .trim()
@@ -71,7 +67,12 @@ export const inquirySchema = z.object({
   stage: z.enum(PREPARATION_STAGES, {
     errorMap: () => ({ message: 'Vyberte, v jaké fázi jste.' }),
   }),
-  budget: z.enum(BUDGET_BANDS).optional(),
+  // Nevyplněný select posílá prázdný řetězec, ne `undefined` —
+  // bez převodu by nepovinné pole shodilo celý formulář.
+  budget: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z.enum(BUDGET_BANDS).optional(),
+  ),
   location: z.string().trim().max(160).optional().default(''),
 
   message: z
@@ -80,12 +81,22 @@ export const inquirySchema = z.object({
     .min(20, 'Napište prosím alespoň pár vět o objektu — ať víme, o čem mluvíme.')
     .max(4000, 'Zpráva je delší než 4 000 znaků.'),
 
-  consent: z.literal(true, {
-    errorMap: () => ({ message: 'Bez souhlasu se zpracováním nemůžeme poptávku přijmout.' }),
-  }),
+  // FormData nese zaškrtnutý checkbox jako řetězec, ne jako boolean —
+  // proto se hodnota nejdřív převede a teprve pak porovnává.
+  consent: z.preprocess(
+    (value) => value === true || value === 'true' || value === 'on' || value === '1',
+    z.literal(true, {
+      errorMap: () => ({ message: 'Bez souhlasu se zpracováním nemůžeme poptávku přijmout.' }),
+    }),
+  ),
 
-  /** Honeypot — skryté pole, které člověk nevidí a nevyplní. */
-  website: z.string().max(0, 'Neplatné odeslání.').optional().default(''),
+  /**
+   * Honeypot — skryté pole, které člověk nevidí a nevyplní.
+   * Schéma ho záměrně nevaliduje: kdyby vracelo chybu u tohoto pole,
+   * prozradilo by botovi, které pole nechat prázdné. Kontrola je níž,
+   * s neutrální hláškou.
+   */
+  website: z.string().optional().default(''),
   /** Časová past — timestamp otevření formuláře. */
   startedAt: z.coerce.number().int().nonnegative(),
 });
@@ -96,8 +107,7 @@ export type Inquiry = z.output<typeof inquirySchema>;
 export type FieldErrors = Partial<Record<keyof Inquiry, string>>;
 
 export type InquiryResult =
-  | { ok: true }
-  | { ok: false; formError?: string; fieldErrors?: FieldErrors };
+  { ok: true } | { ok: false; formError?: string; fieldErrors?: FieldErrors };
 
 /**
  * Vyhodnotí poptávku včetně antispamových pravidel.

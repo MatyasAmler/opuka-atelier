@@ -79,8 +79,8 @@ export default function ServicesPage() {
         </div>
 
         {/* Kotevní navigace — na dlouhé stránce nutnost, ne ozdoba. */}
-        <nav aria-label="Obsah stránky" className="border-rule mt-s8 border-t pt-s4">
-          <ol className="flex flex-wrap gap-x-s5 gap-y-s2">
+        <nav aria-label="Obsah stránky" className="border-rule mt-s8 pt-s4 border-t">
+          <ol className="gap-x-s5 gap-y-s2 flex flex-wrap">
             {services.map((service) => (
               <li key={service.id}>
                 <a href={`#${service.id}`} className="label-meta link-rule text-ink">
@@ -113,12 +113,12 @@ export default function ServicesPage() {
                   <T>{service.claim}</T>
                 </p>
 
-                <div className="mt-s7 grid gap-s7 sm:grid-cols-2">
+                <div className="mt-s7 gap-s7 grid sm:grid-cols-2">
                   <div>
-                    <h3 className="label-meta border-rule border-b pb-s2">Kdy to potřebujete</h3>
-                    <ul className="mt-s3 flex flex-col gap-s2">
+                    <h3 className="label-meta border-rule pb-s2 border-b">Kdy to potřebujete</h3>
+                    <ul className="mt-s3 gap-s2 flex flex-col">
                       {service.when.map((item) => (
-                        <li key={item} className="text-small text-muted flex gap-s3">
+                        <li key={item} className="text-small text-muted gap-s3 flex">
                           <span
                             aria-hidden="true"
                             className="bg-accent mt-[0.72em] h-px w-3 shrink-0"
@@ -132,10 +132,10 @@ export default function ServicesPage() {
                   </div>
 
                   <div>
-                    <h3 className="label-meta border-rule border-b pb-s2">Co dostanete</h3>
-                    <ul className="mt-s3 flex flex-col gap-s2">
+                    <h3 className="label-meta border-rule pb-s2 border-b">Co dostanete</h3>
+                    <ul className="mt-s3 gap-s2 flex flex-col">
                       {service.deliverables.map((item) => (
-                        <li key={item} className="text-small text-muted flex gap-s3">
+                        <li key={item} className="text-small text-muted gap-s3 flex">
                           <span
                             aria-hidden="true"
                             className="bg-support mt-[0.72em] h-px w-3 shrink-0"
@@ -156,7 +156,7 @@ export default function ServicesPage() {
                 )}
               </div>
 
-              <dl className="col-span-full mt-s5 flex gap-s7 lg:col-start-11 lg:col-end-13 lg:mt-0 lg:flex-col lg:gap-s5 lg:pt-s2">
+              <dl className="mt-s5 gap-s7 lg:gap-s5 lg:pt-s2 col-span-full flex lg:col-start-11 lg:col-end-13 lg:mt-0 lg:flex-col">
                 <div>
                   <dt className="label-meta">Orientačně</dt>
                   <dd className="text-ink mt-s1 text-small">
@@ -185,17 +185,17 @@ export default function ServicesPage() {
           lead={whenNotUs.intro}
         />
 
-        <div className="mt-s8 grid gap-s8 lg:grid-cols-2">
+        <div className="mt-s8 gap-s8 grid lg:grid-cols-2">
           {[whenNotUs.us, whenNotUs.them].map((column, index) => (
-            <Reveal key={column.label} delay={index * 0.08}>
+            <Reveal key={column.label} delay={index * 80}>
               <h3
-                className={`label-meta border-b pb-s2 ${index === 0 ? 'border-accent text-accent' : 'border-rule'}`}
+                className={`label-meta pb-s2 border-b ${index === 0 ? 'border-accent text-accent' : 'border-rule'}`}
               >
                 {column.label}
               </h3>
-              <ul className="mt-s4 flex flex-col gap-s3">
+              <ul className="mt-s4 gap-s3 flex flex-col">
                 {column.items.map((item) => (
-                  <li key={item} className="text-small text-muted flex gap-s3">
+                  <li key={item} className="text-small text-muted gap-s3 flex">
                     <span
                       aria-hidden="true"
                       className={`mt-[0.72em] h-px w-4 shrink-0 ${index === 0 ? 'bg-accent' : 'bg-rule-strong'}`}
@@ -226,7 +226,7 @@ export default function ServicesPage() {
               className="border-rule group border-t last:border-b"
               {...(index === 0 ? { open: true } : {})}
             >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-s5 py-s4 [&::-webkit-details-marker]:hidden">
+              <summary className="gap-s5 py-s4 flex cursor-pointer list-none items-start justify-between [&::-webkit-details-marker]:hidden">
                 <h3 className="heading-3 group-hover:text-accent max-w-[38ch] transition-colors duration-[--d-base]">
                   <T>{item.question}</T>
                 </h3>
@@ -239,7 +239,7 @@ export default function ServicesPage() {
                   </svg>
                 </span>
               </summary>
-              <p className="text-muted max-w-[62ch] pb-s5 text-small">
+              <p className="text-muted pb-s5 text-small max-w-[62ch]">
                 <T>{item.answer}</T>
               </p>
             </details>
@@ -249,13 +249,13 @@ export default function ServicesPage() {
 
       {/* ------------------------------------------------------------ CTA */}
       <Section className="!pt-0">
-        <div className="border-rule grid-sheet items-end border-t pt-s7">
+        <div className="border-rule grid-sheet pt-s7 items-end border-t">
           <Legend label="Další krok" className="col-legend lg:pb-s2" />
           <div className="col-main">
             <p className="heading-2 max-w-[22ch]">
               <T>Nevíte, která z těch šesti věcí je vaše? Napište nám, co vidíte.</T>
             </p>
-            <div className="mt-s6 flex flex-wrap items-center gap-s5">
+            <div className="mt-s6 gap-s5 flex flex-wrap items-center">
               <ButtonLink href="/kontakt" size="lg" withArrow>
                 Nezávazná poptávka
               </ButtonLink>

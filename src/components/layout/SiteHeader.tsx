@@ -55,17 +55,17 @@ export function SiteHeader() {
       className={cn(
         'sticky top-0 z-40 transition-colors duration-[--d-base]',
         scrolled
-          ? 'border-rule bg-[--c-overlay] border-b backdrop-blur-md'
+          ? 'border-rule border-b bg-[--c-overlay] backdrop-blur-md'
           : 'border-b border-transparent',
       )}
     >
       {/* Popisové pole — pás s lokalitami a kontaktem, jako hlavička výkresu. */}
       <div className="border-rule/60 hidden border-b lg:block">
-        <div className="container-opuka label-meta flex items-center justify-between py-s2">
+        <div className="container-opuka label-meta py-s2 flex items-center justify-between">
           <span>
             Kutná Hora <span className="text-rule-strong">·</span> Praha
           </span>
-          <span className="flex items-center gap-s5">
+          <span className="gap-s5 flex items-center">
             <span>Restaurátorský ateliér od roku {site.founded}</span>
             <a href={`tel:${site.contact.phoneHref}`} className="link-rule text-ink">
               {site.contact.phone}
@@ -74,7 +74,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="container-opuka flex items-center justify-between gap-s5 py-s4">
+      <div className="container-opuka gap-s5 py-s4 flex items-center justify-between">
         <Link
           href="/"
           aria-label={`${site.name} — ${t.nav.home}`}
@@ -83,7 +83,7 @@ export function SiteHeader() {
           <Logo className="w-[132px] sm:w-[164px]" />
         </Link>
 
-        <nav aria-label={t.nav.primary} className="hidden items-center gap-s5 lg:flex">
+        <nav aria-label={t.nav.primary} className="gap-s5 hidden items-center lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -99,11 +99,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-s3">
+        <div className="gap-s3 flex items-center">
           <ThemeToggle className="hidden sm:flex" />
           <Link
             href="/kontakt"
-            className="bg-accent text-accent-ink hover:bg-accent-hover text-small hidden px-s4 py-s2 font-medium transition-colors duration-[--d-fast] lg:inline-flex"
+            className="bg-accent text-accent-ink hover:bg-accent-hover text-small px-s4 py-s2 hidden font-medium transition-colors duration-[--d-fast] lg:inline-flex"
           >
             {t.actions.inquiry}
           </Link>
@@ -129,9 +129,9 @@ export function SiteHeader() {
         hidden={!open}
         className="bg-ground fixed inset-0 z-50 flex flex-col lg:hidden"
       >
-        <div className="container-opuka flex items-center justify-between py-s4">
+        <div className="container-opuka py-s4 flex items-center justify-between">
           <Logo className="w-[132px]" />
-          <div className="flex items-center gap-s3">
+          <div className="gap-s3 flex items-center">
             <ThemeToggle />
             <button
               ref={closeRef}
@@ -149,7 +149,7 @@ export function SiteHeader() {
 
         <nav
           aria-label={t.nav.primary}
-          className="container-opuka scroll-thin flex-1 overflow-y-auto pb-s8"
+          className="container-opuka scroll-thin pb-s8 flex-1 overflow-y-auto"
         >
           <ul className="border-rule border-t">
             {navItems.map((item, i) => (
@@ -158,7 +158,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(
-                    'flex items-baseline justify-between gap-s4 py-s4',
+                    'gap-s4 py-s4 flex items-baseline justify-between',
                     isActive(item.href) ? 'text-accent' : 'text-ink',
                   )}
                 >
@@ -171,13 +171,13 @@ export function SiteHeader() {
 
           <Link
             href="/kontakt"
-            className="bg-accent text-accent-ink mt-s6 flex items-center justify-center gap-s2 px-s5 py-s4 font-medium"
+            className="bg-accent text-accent-ink mt-s6 gap-s2 px-s5 py-s4 flex items-center justify-center font-medium"
           >
             {t.actions.inquiry}
             <Icon name="sipka" className="size-4" />
           </Link>
 
-          <div className="label-meta mt-s6 flex flex-col gap-s2">
+          <div className="label-meta mt-s6 gap-s2 flex flex-col">
             <a href={`tel:${site.contact.phoneHref}`} className="link-rule text-ink">
               {site.contact.phone}
             </a>

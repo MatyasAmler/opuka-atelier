@@ -73,8 +73,7 @@ export const projects: Project[] = [
     monumentType: 'sakralni',
     technologies: ['kamen', 'zdivo'],
     image: jakub,
-    imageAlt:
-      'Detail kamenného reliéfu ve stěně kostela s patrnou strukturou zvětralého pískovce',
+    imageAlt: 'Detail kamenného reliéfu ve stěně kostela s patrnou strukturou zvětralého pískovce',
     summary:
       'Pod třemi vrstvami přemaleb z 19. a 20. století se na portálu z roku 1497 dochovala původní polychromie. Zásah jsme kvůli tomu přepsali za pochodu.',
     facts: [
@@ -147,7 +146,10 @@ export const projects: Project[] = [
       { label: 'Rozpočtová kategorie', value: 'nad 10 mil. Kč' },
       { label: 'Odpovědný restaurátor', value: 'Hana Pilátová, lic. MK ČR 7728/2011' },
       { label: 'Materiál', value: 'Vápenná omítka, umělý mramor, hořický pískovec' },
-      { label: 'Zadávací řízení', value: 'Otevřené nadlimitní, hodnoceno 60 % cena / 40 % kvalita' },
+      {
+        label: 'Zadávací řízení',
+        value: 'Otevřené nadlimitní, hodnoceno 60 % cena / 40 % kvalita',
+      },
     ],
     sections: [
       {

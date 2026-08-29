@@ -5,7 +5,15 @@ import { notFound } from 'next/navigation';
 import { ReadingProgress } from '@/components/motion/ReadingProgress';
 import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/ui/navigation';
-import { ButtonLink, Legend, Note, PlateCaption, Section, T, Tag } from '@/components/ui/primitives';
+import {
+  ButtonLink,
+  Legend,
+  Note,
+  PlateCaption,
+  Section,
+  T,
+  Tag,
+} from '@/components/ui/primitives';
 import { articles, getArticle, sortedArticles } from '@/content/journal';
 import type { Block } from '@/content/journal';
 import { formatDate } from '@/lib/typography';
@@ -97,7 +105,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <T>{article.perex}</T>
               </p>
             </div>
-            <dl className="col-aside label-meta mt-s5 flex gap-s6 lg:mt-0 lg:flex-col lg:gap-s3 lg:pb-s2">
+            <dl className="col-aside label-meta mt-s5 gap-s6 lg:gap-s3 lg:pb-s2 flex lg:mt-0 lg:flex-col">
               <div>
                 <dt>{t.meta.published}</dt>
                 <dd className="text-ink mt-s1">
@@ -136,7 +144,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <Section className="!py-s9">
           <div className="grid-sheet items-start">
-            <Legend label={article.category} className="col-legend lg:sticky lg:top-32 lg:pt-s1" />
+            <Legend label={article.category} className="col-legend lg:pt-s1 lg:sticky lg:top-32" />
             <div className="col-main prose-opuka">
               {article.body.map((block, index) => (
                 <BlockView key={index} block={block} />
@@ -146,13 +154,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </Section>
 
         <Section className="!pt-0">
-          <div className="border-rule grid-sheet items-end border-t pt-s7">
+          <div className="border-rule grid-sheet pt-s7 items-end border-t">
             <Legend label="Máte dotaz?" className="col-legend lg:pb-s2" />
             <div className="col-main">
               <p className="heading-2 max-w-[24ch]">
                 <T>
-                  Tenhle text vznikl z dotazu v poptávce. Když máte další, zeptejte se — třeba
-                  z toho bude článek.
+                  Tenhle text vznikl z dotazu v poptávce. Když máte další, zeptejte se — třeba z
+                  toho bude článek.
                 </T>
               </p>
               <div className="mt-s6">
@@ -166,12 +174,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </article>
 
       <Section className="!pt-0">
-        <h2 className="label-meta border-rule border-b pb-s3">{t.misc.relatedArticles}</h2>
-        <ul className="mt-s7 grid gap-s7 lg:grid-cols-3">
+        <h2 className="label-meta border-rule pb-s3 border-b">{t.misc.relatedArticles}</h2>
+        <ul className="mt-s7 gap-s7 grid lg:grid-cols-3">
           {others.map((other) => (
             <li key={other.slug} className="group">
-              <Link href={`/zurnal/${other.slug}`} className="flex flex-col gap-s3">
-                <div className="border-rule flex items-center gap-s3 border-b pb-s2">
+              <Link href={`/zurnal/${other.slug}`} className="gap-s3 flex flex-col">
+                <div className="border-rule gap-s3 pb-s2 flex items-center border-b">
                   <Tag>{other.category}</Tag>
                   <span className="label-meta">{other.readingMinutes} min</span>
                 </div>

@@ -49,7 +49,7 @@ export function InquiryForm() {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="border-support bg-support-soft/40 border-l-2 px-s5 py-s6 focus:outline-none"
+        className="border-support bg-support-soft/40 px-s5 py-s6 border-l-2 focus:outline-none"
       >
         <p className="label-meta text-support">{t.form.successTitle}</p>
         <p className="heading-3 mt-s3">
@@ -68,13 +68,13 @@ export function InquiryForm() {
   }
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-s6">
+    <form action={action} noValidate className="gap-s6 flex flex-col">
       {state && !state.ok && state.formError && (
         <div
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="border-danger bg-danger-soft/45 border-l-2 px-s4 py-s4 focus:outline-none"
+          className="border-danger bg-danger-soft/45 px-s4 py-s4 border-l-2 focus:outline-none"
         >
           <p className="label-meta text-danger">{t.form.errorTitle}</p>
           <p className="text-small mt-s2">
@@ -84,24 +84,34 @@ export function InquiryForm() {
       )}
 
       {/* Honeypot: skryté pole, které vyplní jen robot. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
+      <div aria-hidden="true" className="absolute top-0 left-[-9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="website">Nevyplňujte toto pole</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <input type="hidden" name="startedAt" value={startedAt} />
 
       <Fieldset legend="Kdo se ptá" n="01">
-        <div className="grid gap-s4 sm:grid-cols-2">
+        <div className="gap-s4 grid sm:grid-cols-2">
           <Field label="Jméno a příjmení" name="name" required error={errors.name}>
             {(props) => <input {...props} type="text" autoComplete="name" />}
           </Field>
-          <Field label="Organizace" name="organisation" hint="Obec, farnost, firma" error={errors.organisation}>
+          <Field
+            label="Organizace"
+            name="organisation"
+            hint="Obec, farnost, firma"
+            error={errors.organisation}
+          >
             {(props) => <input {...props} type="text" autoComplete="organization" />}
           </Field>
           <Field label="E-mail" name="email" required error={errors.email}>
             {(props) => <input {...props} type="email" autoComplete="email" inputMode="email" />}
           </Field>
-          <Field label="Telefon" name="phone" hint="Ať vám můžeme rovnou zavolat" error={errors.phone}>
+          <Field
+            label="Telefon"
+            name="phone"
+            hint="Ať vám můžeme rovnou zavolat"
+            error={errors.phone}
+          >
             {(props) => <input {...props} type="tel" autoComplete="tel" inputMode="tel" />}
           </Field>
         </div>
@@ -112,7 +122,7 @@ export function InquiryForm() {
         n="02"
         note="Tyhle tři otázky nám ušetří první schůzku. Podle nich poznáme, jestli je to práce pro nás, a rovnou vám řekneme orientační rozsah."
       >
-        <div className="grid gap-s4 sm:grid-cols-2">
+        <div className="gap-s4 grid sm:grid-cols-2">
           <Field label="Typ objektu" name="objectType" required error={errors.objectType}>
             {(props) => (
               <select {...props} defaultValue="">
@@ -155,7 +165,12 @@ export function InquiryForm() {
               </select>
             )}
           </Field>
-          <Field label="Rozpočtová představa" name="budget" hint="Nepovinné, ale hodně pomůže" error={errors.budget}>
+          <Field
+            label="Rozpočtová představa"
+            name="budget"
+            hint="Nepovinné, ale hodně pomůže"
+            error={errors.budget}
+          >
             {(props) => (
               <select {...props} defaultValue="">
                 <option value="">Neuvádím</option>
@@ -183,15 +198,15 @@ export function InquiryForm() {
         <MessageField error={errors.message} />
       </Fieldset>
 
-      <div className="border-rule border-t pt-s5">
+      <div className="border-rule pt-s5 border-t">
         <Field label="" name="consent" error={errors.consent} bare>
           {(props) => (
-            <label className="flex items-start gap-s3 text-small">
+            <label className="gap-s3 text-small flex items-start">
               <input
                 {...props}
                 type="checkbox"
                 value="true"
-                className="border-rule-strong accent-[--c-accent] mt-1 size-4 shrink-0 border"
+                className="border-rule-strong mt-1 size-4 shrink-0 border accent-[--c-accent]"
               />
               <span className="text-muted">
                 Souhlasím se zpracováním uvedených údajů za účelem vyřízení poptávky. Údaje
@@ -206,11 +221,11 @@ export function InquiryForm() {
           )}
         </Field>
 
-        <div className="mt-s6 flex flex-wrap items-center gap-s5">
+        <div className="mt-s6 gap-s5 flex flex-wrap items-center">
           <button
             type="submit"
             disabled={pending}
-            className="bg-accent text-accent-ink hover:bg-accent-hover inline-flex items-center gap-s2 px-s5 py-s3 font-medium transition-colors duration-[--d-fast] disabled:opacity-60"
+            className="bg-accent text-accent-ink hover:bg-accent-hover gap-s2 px-s5 py-s3 inline-flex items-center font-medium transition-colors duration-[--d-fast] disabled:opacity-60"
           >
             {pending ? (
               <>
@@ -250,10 +265,10 @@ function Fieldset({
   children: React.ReactNode;
 }) {
   return (
-    <fieldset className="grid-sheet border-rule border-t pt-s5">
+    <fieldset className="grid-sheet border-rule pt-s5 border-t">
       <legend className="sr-only">{legend}</legend>
       <div className="col-legend" aria-hidden="true">
-        <p className="label-meta flex items-baseline gap-s2 lg:block">
+        <p className="label-meta gap-s2 flex items-baseline lg:block">
           <span className="text-accent">{n}</span>
           <span className="lg:mt-s1 lg:block">{legend}</span>
         </p>
@@ -309,9 +324,9 @@ function Field({
   return (
     <div className={className}>
       {!bare && (
-        <label htmlFor={id} className="label-meta flex items-baseline gap-s2">
+        <label htmlFor={id} className="label-meta gap-s2 flex items-baseline">
           {label}
-          <span className="text-faint normal-case tracking-normal">
+          <span className="text-faint tracking-normal normal-case">
             {required ? '' : `(${t.form.optional})`}
           </span>
         </label>

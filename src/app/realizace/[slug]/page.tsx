@@ -37,7 +37,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return pageMeta({ title: 'Realizace nenalezena', description: '', path: '/realizace', noIndex: true });
+  if (!project)
+    return pageMeta({
+      title: 'Realizace nenalezena',
+      description: '',
+      path: '/realizace',
+      noIndex: true,
+    });
 
   return pageMeta({
     title: `${project.title} — ${project.subtitle}`,
@@ -117,8 +123,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </div>
           </div>
 
-          <div className="mt-s6 flex flex-wrap items-center gap-s4">
-            <ul className="flex flex-wrap gap-s2">
+          <div className="mt-s6 gap-s4 flex flex-wrap items-center">
+            <ul className="gap-s2 flex flex-wrap">
               <li>
                 <Tag tone="support">{project.protection}</Tag>
               </li>
@@ -187,7 +193,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 <h2 id={`sekce-${index}`} className="heading-2 max-w-[22ch]">
                   <T>{section.title}</T>
                 </h2>
-                <div className="text-muted mt-s5 flex max-w-[58ch] flex-col gap-s4">
+                <div className="text-muted mt-s5 gap-s4 flex max-w-[58ch] flex-col">
                   {section.body.map((paragraph) => (
                     <p key={paragraph.slice(0, 40)}>
                       <T>{paragraph}</T>
@@ -211,9 +217,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 {project.outcome.map((item) => (
                   <li
                     key={item}
-                    className="border-rule flex gap-s4 border-b py-s3 text-small sm:gap-s5"
+                    className="border-rule gap-s4 py-s3 text-small sm:gap-s5 flex border-b"
                   >
-                    <span aria-hidden="true" className="text-accent mt-[0.7em] h-px w-6 shrink-0 bg-current" />
+                    <span
+                      aria-hidden="true"
+                      className="text-accent mt-[0.7em] h-px w-6 shrink-0 bg-current"
+                    />
                     <span>
                       <T>{item}</T>
                     </span>
@@ -230,12 +239,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <Reveal className="grid-sheet items-start">
               <Legend n="06" label="Investor" className="col-legend lg:pt-s2" />
               <figure className="col-main-wide">
-                <blockquote className="display-1 max-w-[20ch] !text-h1 -indent-[0.42em]">
+                <blockquote className="display-1 !text-h1 max-w-[20ch] -indent-[0.42em]">
                   <T>{`"${project.quote.text}"`}</T>
                 </blockquote>
-                <figcaption className="label-meta border-rule mt-s6 border-t pt-s3">
+                <figcaption className="label-meta border-rule mt-s6 pt-s3 border-t">
                   {project.quote.author}
-                  <span className="text-faint mt-s1 block normal-case tracking-normal">
+                  <span className="text-faint mt-s1 block tracking-normal normal-case">
                     {project.quote.role}
                   </span>
                 </figcaption>
@@ -246,7 +255,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
         {/* ------------------------------------------------------------ CTA */}
         <Section className="!py-s9" data-print="hide">
-          <div className="border-rule grid-sheet items-end border-t pt-s7">
+          <div className="border-rule grid-sheet pt-s7 items-end border-t">
             <Legend label="Podobný objekt?" className="col-legend lg:pb-s2" />
             <div className="col-main">
               <p className="heading-3 max-w-[26ch]">
@@ -255,7 +264,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   nakonec nic nebude.
                 </T>
               </p>
-              <div className="mt-s5 flex flex-wrap items-center gap-s5">
+              <div className="mt-s5 gap-s5 flex flex-wrap items-center">
                 <ButtonLink href="/kontakt" withArrow>
                   Nezávazná poptávka
                 </ButtonLink>
@@ -271,10 +280,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {/* ------------------------------------------------------ SOUVISEJÍCÍ */}
       {related.length > 0 && (
         <Section aria-labelledby="souvisejici" className="!pt-0" data-print="hide">
-          <h2 id="souvisejici" className="label-meta border-rule border-b pb-s3">
+          <h2 id="souvisejici" className="label-meta border-rule pb-s3 border-b">
             {t.misc.relatedProjects}
           </h2>
-          <ul className="mt-s7 grid gap-s8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-s7 gap-s8 grid sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug}>
                 <ProjectCard project={item} />
