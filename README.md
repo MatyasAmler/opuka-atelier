@@ -3,6 +3,8 @@
 Web pro OPUKA s.r.o., restaurátorský a kamenický ateliér (Kutná Hora, Praha).
 Next.js 15 + TypeScript + Tailwind CSS 4.
 
+**Živá verze: https://opuka-atelier.vercel.app**
+
 Zadání a obchodní cíle: [`BRIEF.md`](./BRIEF.md) · Vizuální směr a tokeny:
 [`DESIGN_DIRECTION.md`](./DESIGN_DIRECTION.md) · Technická rozhodnutí:
 [`ADR.md`](./ADR.md) · Návod pro klienta: [`HANDOVER.md`](./HANDOVER.md) ·
